@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElifeSDK\Enums\CaptionDTO5Variant3;
+
+enum CaptionDTO5Variant3TypeEnum: string
+{
+    case Table = 'table';
+}

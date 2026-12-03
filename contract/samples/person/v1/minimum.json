@@ -1,0 +1,11 @@
+{
+    "id": "rschekman",
+    "type": {
+        "id": "leadership",
+        "label": "Editor-in-Chief"
+    },
+    "name": {
+        "preferred": "Randy Schekman",
+        "index": "Schekman, Randy"
+    }
+}

@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElifeSDK\Enums\AllOfItemsVariant3Response4Variant5;
+
+enum AllOfItemsVariant3Response4Variant5TypeEnum: string
+{
+    case Interview = 'interview';
+}

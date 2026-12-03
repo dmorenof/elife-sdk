@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElifeSDK\Responses\Articles\ById\Get\AllOfArticleVorResponse;
+
+final class AllOfArticleVorResponseAppendicesResponse extends \Dmorenof\SdkRuntime\DTO
+{
+    public const array REQUIRED_FIELDS = [
+        'content',
+        'id',
+        'title',
+    ];
+
+    protected const array VALIDATION = [
+        'content' => [
+            'minItems' => 1,
+        ],
+        'title' => [
+            'minLength' => 1,
+        ],
+    ];
+
+    public \ElifeSDK\Collections\Article\VoRSnippet2\ElifeAssessment\ContentCollection $content {
+        set {
+            $this->assigning('content', $value);
+            $this->content = $value;
+        }
+    }
+    public string $doi;
+    public string $id;
+    public string $title {
+        set {
+            $this->assigning('title', $value);
+            $this->title = $value;
+        }
+    }
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'doi' => is_string($value) ? $this->doi = $value : parent::assignMember($name, $value),
+            'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
+            'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
+}

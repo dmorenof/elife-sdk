@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElifeSDK\Responses\Highlights\ByListResource\Get;
+
+final class ByListResourceItemsResponse extends \Dmorenof\SdkRuntime\DTO
+{
+    public const array REQUIRED_FIELDS = [
+        'item',
+        'title',
+    ];
+
+    protected const array VALIDATION = [
+        'impactStatement' => [
+            'minLength' => 1,
+        ],
+    ];
+
+    public \ElifeSDK\DTOs\IIIFImage $image;
+    /**
+     * The Impact Statement of the highlight item.
+     */
+    public string $impactStatement {
+        set {
+            $this->assigning('impactStatement', $value);
+            $this->impactStatement = $value;
+        }
+    }
+    public \ElifeSDK\Responses\Highlights\ByListResource\Get\ItemsItem\ByListResourceItemsItemResponse $item;
+    /**
+     * Title
+     */
+    public string $title;
+
+    protected function assignMember(string $name, mixed $value): void
+    {
+        match ($name) {
+            'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
+            'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
+            default => parent::assignMember($name, $value),
+        };
+    }
+}

@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElifeSDK\Responses\AllOfItemsVariant3Response5Variant6;
+
+final class AllOfItemsVariant3Response5Variant6ImageResponse extends \Dmorenof\SdkRuntime\DTO
+{
+    public const array REQUIRED_FIELDS = [
+        'thumbnail',
+    ];
+
+    public \ElifeSDK\DTOs\IIIFImage $thumbnail;
+}

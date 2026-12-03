@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElifeSDK\DTOs\LabsPost\Snippet;
+
+final class ImageDTO extends \Dmorenof\SdkRuntime\DTO
+{
+    public const array REQUIRED_FIELDS = [
+        'thumbnail',
+    ];
+
+    public \ElifeSDK\DTOs\IIIFImage $thumbnail;
+}

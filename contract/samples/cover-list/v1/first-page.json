@@ -1,0 +1,366 @@
+{
+    "total": 9,
+    "items": [
+        {
+            "title": "Aging-related iron deposit",
+            "impactStatement": "Aging-related iron deposit prevents the benefits of HRT from late postmenopausal atherosclerosis",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "type": "reviewed-preprint",
+                "id": "80494",
+                "doi": "10.1101/2022.06.24.497502",
+                "pdf": "https://www.biorxiv.org/content/10.1101/2022.06.24.497502v1.full.pdf",
+                "status": "reviewed",
+                "authorLine": "Tianze Xu, Jing Cai ... Kuanyu Li",
+                "title": "Aging-related iron deposit prevents the benefits of HRT from late postmenopausal atherosclerosis",
+                "stage": "published",
+                "published": "2022-10-20T03:00:00Z",
+                "reviewedDate": "2022-10-20T03:00:00Z",
+                "versionDate": "2022-10-20T03:00:00Z",
+                "statusDate": "2022-10-20T03:00:00Z",
+                "subjects": [
+                    {
+                        "id": "cell-biology",
+                        "name": "Cell Biology"
+                    }
+                ]
+            }
+        },
+        {
+            "title": "Changing peer review in cancer research: a seminar at Fred Hutch",
+            "impactStatement": "How eLife is influencing the culture of peer review",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "type": "event",
+                "id": "4",
+                "title": "Changing peer review in cancer research: a seminar at Fred Hutch",
+                "impactStatement": "How eLife is influencing the culture of peer review",
+                "published": "2016-08-01T00:00:00Z",
+                "updated": "2016-08-02T00:00:00Z",
+                "starts": "2016-04-22T20:00:00Z",
+                "ends": "2016-04-22T21:00:00Z",
+                "uri": "https://crm.elifesciences.org/crm/civicrm/event/info?reset=1&id=27",
+                "timezone": "America/Los_Angeles"
+            }
+        },
+        {
+            "title": "Females react differently than males to social isolation",
+            "impactStatement": "While male and female mice have similar responses to physical stress, research from the Hotchkiss Brain Institute at the University of Calgary, Canada, suggests females, not males, feel stressed when alone.",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "type": "press-package",
+                "id": "1",
+                "title": "Females react differently than males to social isolation",
+                "impactStatement": "While male and female mice have similar responses to physical stress, research from the Hotchkiss Brain Institute at the University of Calgary, Canada, suggests females, not males, feel stressed when alone.",
+                "published": "2016-10-11T17:00:00Z",
+                "updated": "2016-10-11T17:00:00Z",
+                "subjects": [
+                    {
+                        "id": "neuroscience",
+                        "name": "Neuroscience"
+                    }
+                ]
+            }
+        },
+        {
+            "title": "Media coverage: Slime can see",
+            "impactStatement": "In their research paper – Cyanobacteria use micro-optics to sense light direction",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "type": "blog-article",
+                "id": "1",
+                "title": "Media coverage: Slime can see",
+                "impactStatement": "In their research paper – Cyanobacteria use micro-optics to sense light direction – Schuergers et al. reveal how bacterial cells act as the equivalent of a microscopic eyeball or the world’s oldest and smallest camera eye, allowing them to ‘see’.",
+                "published": "2016-07-08T08:33:25Z",
+                "subjects": [
+                    {
+                        "id": "biophysics-structural-biology",
+                        "name": "Biophysics and Structural Biology"
+                    }
+                ]
+            }
+        },
+        {
+            "title": "<i>Homo naledi</i>",
+            "impactStatement": "A new species of the genus <i>Homo</i> from the Dinaledi Chamber, South Africa",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "status": "vor",
+                "id": "09560",
+                "version": 1,
+                "type": "research-article",
+                "doi": "10.7554/eLife.09560",
+                "authorLine": "Lee R Berger et al.",
+                "title": "<i>Homo naledi</i>, a new species of the genus <i>Homo</i> from the Dinaledi Chamber, South Africa",
+                "stage": "published",
+                "published": "2015-09-10T00:00:00Z",
+                "statusDate": "2015-09-10T00:00:00Z",
+                "volume": 4,
+                "elocationId": "e09560",
+                "pdf": "https://elifesciences.org/content/4/e09560.pdf",
+                "subjects": [
+                    {
+                        "id": "genomics-evolutionary-biology",
+                        "name": "Genomics and Evolutionary Biology"
+                    }
+                ],
+                "impactStatement": "A new hominin species has been unearthed in the Dinaledi Chamber of the Rising Star cave system in the largest assemblage of a single species of hominins yet discovered in Africa.",
+                "image": {
+                    "thumbnail": {
+                        "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                        "alt": "",
+                        "source": {
+                            "mediaType": "image/jpeg",
+                            "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                            "filename": "an-image.jpg"
+                        },
+                        "size": {
+                            "width": 4194,
+                            "height": 4714
+                        },
+                        "focalPoint": {
+                            "x": 25,
+                            "y": 75
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "title": "Ready to defend",
+            "impactStatement": "Roundworms can anticipate and prepare for the presence of dangerous peroxides in their environment using temperature as an indicator.",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/digests/78941%2Fdigest-78941.jpg",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/digests/78941%2Fdigest-78941.jpg/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "status": "poa",
+                "id": "78941",
+                "version": 1,
+                "type": "research-article",
+                "doi": "10.7554/eLife.78941",
+                "authorLine": "Francesco A Servello, Rute Fernandes ... Javier Apfeld",
+                "title": "Neuronal temperature perception induces specific defenses that enable C. elegans to cope with the enhanced reactivity of hydrogen peroxide at high temperature",
+                "published": "2022-10-13T00:00:00Z",
+                "versionDate": "2022-10-13T00:00:00Z",
+                "volume": 11,
+                "elocationId": "e78941",
+                "pdf": "https://cdn.elifesciences.org/articles/78941/elife-78941-v1.pdf",
+                "subjects": [
+                    {
+                        "id": "developmental-biology",
+                        "name": "Developmental Biology"
+                    },
+                    {
+                        "id": "neuroscience",
+                        "name": "Neuroscience"
+                    }
+                ],
+                "researchOrganisms": [
+                    "<i>C. elegans</i>",
+                    "<i>E. coli</i>"
+                ],
+                "stage": "published",
+                "statusDate": "2022-10-13T00:00:00Z"
+            }
+        },
+        {
+            "title": "Infection, statistics and public health",
+            "impactStatement": "What attracted you to studying epidemiology?",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "type": "interview",
+                "id": "2",
+                "interviewee": {
+                    "name": {
+                        "preferred": "Alicia Rosello",
+                        "index": "Rosello, Alicia"
+                    }
+                },
+                "title": "Infection, statistics and public health",
+                "impactStatement": "Infection, statistics and public health",
+                "published": "2015-11-03T11:00:53Z"
+            }
+        },
+        {
+            "title": "Green drug factories",
+            "impactStatement": "Podcast - Green drug factories",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "type": "podcast-episode",
+                "number": 30,
+                "title": "June 2016",
+                "published": "2016-07-01T08:30:15Z",
+                "image": {
+                    "thumbnail": {
+                        "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                        "alt": "",
+                        "source": {
+                            "mediaType": "image/jpeg",
+                            "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                            "filename": "an-image.jpg"
+                        },
+                        "size": {
+                            "width": 4194,
+                            "height": 4714
+                        }
+                    }
+                },
+                "sources": [
+                    {
+                        "mediaType": "audio/mpeg",
+                        "uri": "https://nakeddiscovery.com/scripts/mp3s/audio/eLife_Podcast_16.06.mp3"
+                    }
+                ]
+            }
+        },
+        {
+            "title": "<i>Tropical disease</i>",
+            "impactStatement": "Tropical disease",
+            "image": {
+                "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                "alt": "",
+                "source": {
+                    "mediaType": "image/jpeg",
+                    "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                    "filename": "an-image.jpg"
+                },
+                "size": {
+                    "width": 4194,
+                    "height": 4714
+                }
+            },
+            "item": {
+                "type": "collection",
+                "id": "1",
+                "title": "Tropical disease",
+                "published": "2015-09-16T11:19:26Z",
+                "updated": "2015-09-16T11:19:26Z",
+                "image": {
+                    "thumbnail": {
+                        "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif",
+                        "alt": "",
+                        "source": {
+                            "mediaType": "image/jpeg",
+                            "uri": "https://iiif.elifesciences.org/lax/09560%2Felife-09560-fig1-v1.tif/full/full/0/default.jpg",
+                            "filename": "an-image.jpg"
+                        },
+                        "size": {
+                            "width": 4194,
+                            "height": 4714
+                        },
+                        "focalPoint": {
+                            "x": 25,
+                            "y": 75
+                        }
+                    }
+                },
+                "selectedCurator": {
+                    "id": "pjha",
+                    "type": {
+                        "id": "senior-editor",
+                        "label": "Senior Editor"
+                    },
+                    "name": {
+                        "preferred": "Prabhat Jha",
+                        "index": "Jha, Prabhat"
+                    },
+                    "etAl": true
+                }
+            }
+        }
+    ]
+}

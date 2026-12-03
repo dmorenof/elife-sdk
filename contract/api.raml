@@ -1,0 +1,2068 @@
+#%RAML 1.0
+---
+title: eLife Sciences API
+baseUri: https://api.elifesciences.org/
+version: 2.3.0
+documentation:
+  - title: Welcome
+    content: |
+        Welcome to the eLife Sciences API. The API is described using [RAML 1.0](http://raml.org/); it is available in [its raw form](api.raml), or as this compiled documentation.
+  - title: Licence
+    content: !include LICENSE
+  - title: Versioning
+    content: |
+        API endpoints are not versioned, but the body of requests/responses are.
+
+        ## Content versioning
+
+        Endpoints produce/consume dedicated content type, with the version as a parameter (eg `application/vnd.elife.labs-post-list+json;version=1`). These are primarily JSON-based (and described using [JSON Schema](http://json-schema.org/)), but alternative representations may be available.
+
+        This versioning follows [semantic versioning](http://semver.org/). Note we only use the major version as minor versions are backwards compatible (so the API will return versions `1` and `2` rather than `1.0`, `1.1`, `2.0` etc).
+
+        You can request a specific version of a response using content negotiation (eg `Accept: application/vnd.elife.labs-post-list+json;version=1`). The most recent version will always be preferred, so without a `version` parameter on the `Accept` header the latest version will be returned.
+
+        ### On a request
+
+        The following examples *are* breaking changes (and so *require* a new version):
+
+          - Adding a new required property
+          - Making an optional property required
+          - Removing a possibility from an array property
+
+        The following examples *are not* breaking changes (and so *do not* require a new version):
+
+          - Making a required property optional
+          - Removing a property
+          - Adding a new possibility to an array property
+
+        ### On a response
+
+        The following examples *are* breaking changes (and so *require* a new version):
+
+          - Making a required property optional
+          - Adding a new possibility to an array property
+          - Changing the type of a property
+
+        The following examples *are not* breaking changes (and so *do not* require a new version):
+
+          - Adding a new property
+          - Making an optional property required
+          - Removing an optional property
+
+        ## Endpoint versioning
+
+        As the endpoint itself is not versioned, functionality may be removed (including removing support for versions of content). We will try and deprecate first, and avoid removing support where possible.
+
+        When something has been marked as deprecated we will add a message to responses as a the HTTP `Warning` header (a deprecation will always begin with the word 'Deprecation'). For example, `Warning: 299 api.elifesciences.org "Deprecation: 'foo' query string parameter will be removed, use 'bar' instead"`.
+  - title: HTML
+    content: |
+        Most properties may contain inline HTML 5 elements. Properties may contain specific block-level HTML 5 elements if specified.
+
+        Properties may use the following classes:
+
+        - `underline`
+        - `monospace`
+        - `small-caps`
+        - `author-callout-style-a1` through to `author-callout-style-a3` (for text colours)
+        - `author-callout-style-b1` through to `author-callout-style-b8` (for background colours)
+        - `sequence` (for sequences, e.g. peptide, gene)
+
+securitySchemes:
+    api-key:
+        type: Pass Through
+        describedBy:
+            headers:
+                Authorization:
+                    type: string
+
+securedBy: [null, api-key]
+
+annotationTypes:
+    deprecated:
+        type: nil | string
+    experimental:
+        type: nil | string
+
+resourceTypes:
+    base:
+        get?: &common
+    item:
+        type: base
+        usage: This resource type should be used for any single item.
+        get?:
+            responses:
+                404:
+                    description: |
+                        <<resource>> is not found.
+                    body:
+                        application/problem+json:
+                            schema: !include model/error.v1.json
+                            example: |
+                                {
+                                    "title": "<<resource>> not found"
+                                }
+                410:
+                    description: |
+                        <<resource>> has been removed.
+                    body:
+                        application/problem+json:
+                            schema: !include model/error.v1.json
+                            example: |
+                                {
+                                    "title": "<<resource>> removed"
+                                }
+    collection:
+        type: base
+        usage: This resourceType should be used for any collection of items.
+        get?:
+
+traits:
+    paged:
+        queryParameters:
+            page:
+                description: |
+                    Page number to retrieve.
+                type: integer
+                required: false
+                default: 1
+                minimum: 1
+                example: 2
+            per-page:
+                description: |
+                    Number of <<resources | !lowercase>> per page.
+                type: integer
+                required: false
+                default: 20
+                minimum: 1
+                maximum: 100
+                example: 50
+            order:
+                description: |
+                    Ordering direction.
+                type: string
+                required: false
+                default: desc
+                enum:
+                  - asc
+                  - desc
+                example: asc
+        responses:
+            404:
+                description: |
+                    Page is not found.
+
+                    Note the first page will always return a valid result, even if the list is empty.
+                body:
+                    application/problem+json:
+                        schema: !include model/error.v1.json
+                        example: |
+                            {
+                                "title": "Page not found"
+                            }
+    subjected:
+        queryParameters:
+            subject[]:
+                description: |
+                    Only include <<resources | !lowercase>> with one of the specified subjects.
+                type: string[]
+                required: false
+                example: [cell-biology]
+    dateRanged:
+        queryParameters:
+            start-date:
+                description: |
+                    Only include <<resources | !lowercase>> available on or after this date.
+                type: date-only
+                required: false
+                example: 2017-01-02
+            end-date:
+                description: |
+                    Only include <<resources | !lowercase>> available before and on this date.
+                type: date-only
+                required: false
+                example: 2017-01-02
+            use-date:
+                description: |
+                    Which date to use for ordering and filtering.
+
+                    `default` refers to the default date per content type, which may change over time. `published` refers to the original publication date, which does not change.
+                type: string
+                enum:
+                  - default
+                  - published
+                required: false
+                default: default
+    container:
+        queryParameters:
+          containing[]:
+              description: |
+                  Only return <<resources | !lowercase>> containing at least one of these items.
+              type: string[]
+              required: false
+              example: [article/1234, interview/5678]
+
+/annotations:
+    type: collection
+    description: |
+        Annotations
+    get:
+        description: |
+            Get a list of annotations, sorted by date.
+        is:
+          - paged: { resources: Annotations }
+        queryParameters:
+            by:
+                description: |
+                    Only return annotations by this author.
+                type: string
+                required: true
+                example: userid
+            use-date:
+                description: |
+                    Which date to use for ordering.
+
+                    `updated` refers to the updated date of the annotation, which may change over time. `created` refers to the original creation date, which does not change.
+                type: string
+                enum:
+                  - updated
+                  - created
+                required: false
+                default: updated
+            access:
+                description: |
+                    Return annotations if you have access.
+
+                    `restricted` will also return `public` annotations.
+                type: string
+                enum:
+                  - public
+                  - restricted
+                default: public
+        responses:
+            200:
+                body:
+                    application/vnd.elife.annotation-list+json;version=1:
+                        schema: !include model/annotation-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/annotation-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/annotation-list/v1/empty.json
+
+/annual-reports:
+    type: collection
+    description: |
+        Annual reports
+    get:
+        description: |
+            Get a list of annual reports, sorted by year.
+        is:
+          - paged: { resources: Annual reports }
+        responses:
+            200:
+                description: |
+                    List of annual reports, sorted by year.
+                body:
+                    application/vnd.elife.annual-report-list+json;version=2:
+                        schema: !include model/annual-report-list.v2.json
+                        examples:
+                            populated:
+                                displayName: Populated list
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/annual-report-list/v2/populated.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/annual-report-list/v2/empty.json
+
+    /{year}:
+        type:
+            item:
+                resource: Annual report
+        description: |
+            Individual annual report.
+        uriParameters:
+            year:
+                description: |
+                    Annual report year.
+                type: integer
+                minimum: 2012
+        get:
+            description: |
+                Get an annual report.
+            responses:
+                200:
+                    description: |
+                        Annual report.
+                    body:
+                        application/vnd.elife.annual-report+json;version=2:
+                            schema: !include model/annual-report.v2.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/annual-report/v2/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/annual-report/v2/complete.json
+
+/articles:
+    type: collection
+    description: |
+        Article
+    get:
+        description: |
+            Get a list of articles, sorted by date.
+        is:
+          - paged: { resources: Articles }
+        responses:
+            200:
+                description: |
+                    List of articles, sorted by date.
+                body:
+                    application/vnd.elife.article-list+json;version=1:
+                        schema: !include model/article-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/article-list/v1/first-page.json
+                            mixedResults:
+                                displayName: Mixed results
+                                description: |
+                                    List contains mixed published and preview content.
+                                value: !include samples/article-list/v1/unpublished-first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/article-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Article
+        description: |
+            Latest version of an individual article.
+        uriParameters:
+            id:
+                description: |
+                    Article ID.
+                type: integer
+        get:
+            description: |
+                Get an article.
+            responses:
+                200:
+                    description: |
+                        Article latest version.
+                    body:
+                        application/vnd.elife.article-poa+json;version=3:
+                            (deprecated):
+                            schema: !include model/article-poa.v3.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/article-poa/v3/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/article-poa/v3/complete.json
+                                unpublishedMinimum:
+                                    displayName: PreviewMinimum
+                                    value: !include samples/article-poa/v3/unpublished-minimum.json
+                                unpublishedComplete:
+                                    displayName: PreviewComplete
+                                    value: !include samples/article-poa/v3/unpublished-complete.json
+                        application/vnd.elife.article-poa+json;version=4:
+                            schema: !include model/article-poa.v4.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/article-poa/v4/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/article-poa/v4/complete.json
+                                unpublishedMinimum:
+                                    displayName: PreviewMinimum
+                                    value: !include samples/article-poa/v4/unpublished-minimum.json
+                                unpublishedComplete:
+                                    displayName: PreviewComplete
+                                    value: !include samples/article-poa/v4/unpublished-complete.json
+                        application/vnd.elife.article-vor+json;version=7:
+                            (deprecated):
+                            schema: !include model/article-vor.v7.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/article-vor/v7/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/article-vor/v7/complete.json
+                                unpublishedMinimum:
+                                    displayName: PreviewMinimum
+                                    value: !include samples/article-vor/v7/unpublished-minimum.json
+                                unpublishedComplete:
+                                    displayName: PreviewComplete
+                                    value: !include samples/article-vor/v7/unpublished-complete.json
+                                imageSocialOnly:
+                                    displayName: Image with social only
+                                    value: !include samples/article-vor/v7/image-social-only.json
+                                imageThumbnailOnly:
+                                    displayName: Image with thumbnail only
+                                    value: !include samples/article-vor/v7/image-thumbnail-only.json
+                                00569:
+                                    displayName: '00569'
+                                    value: !include samples/article-vor/v7/00569.json
+                                15278:
+                                    displayName: '15278'
+                                    value: !include samples/article-vor/v7/15278.json
+                                15691:
+                                    displayName: '15691'
+                                    value: !include samples/article-vor/v7/15691.json
+                        application/vnd.elife.article-vor+json;version=8:
+                            schema: !include model/article-vor.v8.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/article-vor/v8/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/article-vor/v8/complete.json
+                                unpublishedMinimum:
+                                    displayName: PreviewMinimum
+                                    value: !include samples/article-vor/v8/unpublished-minimum.json
+                                unpublishedComplete:
+                                    displayName: PreviewComplete
+                                    value: !include samples/article-vor/v8/unpublished-complete.json
+                                imageSocialOnly:
+                                    displayName: Image with social only
+                                    value: !include samples/article-vor/v8/image-social-only.json
+                                imageThumbnailOnly:
+                                    displayName: Image with thumbnail only
+                                    value: !include samples/article-vor/v8/image-thumbnail-only.json
+                                00569:
+                                    displayName: '00569'
+                                    value: !include samples/article-vor/v8/00569.json
+                                15278:
+                                    displayName: '15278'
+                                    value: !include samples/article-vor/v8/15278.json
+                                15691:
+                                    displayName: '15691'
+                                    value: !include samples/article-vor/v8/15691.json
+
+        /related:
+            type:
+                item:
+                    resource: Article relations
+            get:
+                description: |
+                    Get related articles.
+                responses:
+                    200:
+                        description: |
+                            Related articles.
+                        body:
+                            application/vnd.elife.article-related+json;version=1:
+                                schema: !include model/article-related.v1.json
+                                example:
+                                    value: !include samples/article-related/v1/complete.json
+                            application/vnd.elife.article-related+json;version=2:
+                                (experimental):
+                                schema: !include model/article-related.v2.json
+                                example:
+                                    value: !include samples/article-related/v2/complete.json
+
+        /versions:
+            type:
+                item:
+                    resource: Article
+            description: |
+                Individual article history.
+            get:
+                description: |
+                    Get an article history.
+                responses:
+                    200:
+                        description: |
+                            Article history.
+                        body:
+                            application/vnd.elife.article-history+json;version=1:
+                                (deprecated):
+                                schema: !include model/article-history.v1.json
+                                examples:
+                                    minimum:
+                                        displayName: Minimum
+                                        value: !include samples/article-history/v1/minimum.json
+                                    oneVersion:
+                                        displayName: One version
+                                        value: !include samples/article-history/v1/one-version.json
+                                    multipleVersions:
+                                        displayName: Multiple versions
+                                        value: !include samples/article-history/v1/multiple-versions.json
+                                    unpublishedMinimum:
+                                        displayName: PreviewMinimum
+                                        value: !include samples/article-history/v1/unpublished-minimum.json
+                                    unpublishedMultipleVersions:
+                                        displayName: Multiple Versions With Preview
+                                        description: |
+                                            Multiple versions including a version being previewed.
+                                        value: !include samples/article-history/v1/unpublished-multiple-versions.json
+                            application/vnd.elife.article-history+json;version=2:
+                                schema: !include model/article-history.v2.json
+                                examples:
+                                    minimum:
+                                        displayName: Minimum
+                                        value: !include samples/article-history/v1/minimum.json
+                                    oneVersion:
+                                        displayName: One version
+                                        value: !include samples/article-history/v1/one-version.json
+                                    multipleVersions:
+                                        displayName: Multiple versions
+                                        value: !include samples/article-history/v1/multiple-versions.json
+                                    unpublishedMinimum:
+                                        displayName: PreviewMinimum
+                                        value: !include samples/article-history/v1/unpublished-minimum.json
+                                    unpublishedMultipleVersions:
+                                        displayName: Multiple Versions With Preview
+                                        description: |
+                                            Multiple versions including a version being previewed.
+                                        value: !include samples/article-history/v1/unpublished-multiple-versions.json
+                                    preprintOnly:
+                                        displayName: Pre-print only
+                                        description: |
+                                            Article history involving just a pre-print. Valid, but unlikely to ever exist.
+                                        value: !include samples/article-history/v2/preprint-only.json
+                                    oneVersionWithPreprint:
+                                        displayName: One version and a pre-print
+                                        description: |
+                                            Article history involving a published article and a pre-print.
+                                        value: !include samples/article-history/v2/one-version-with-preprint.json
+            /{version}:
+                type:
+                    item:
+                        resource: Article version
+                description: |
+                    Individual article version.
+                uriParameters:
+                    version:
+                        description: |
+                            Article version number.
+                        type: integer
+                        minimum: 1
+                get:
+                    description: |
+                        Get an article.
+                    responses:
+                        200:
+                            description: |
+                                Article version.
+                            body:
+                                application/vnd.elife.article-poa+json;version=3:
+                                    (deprecated):
+                                    schema: !include model/article-poa.v3.json
+                                    examples:
+                                        minimum:
+                                            displayName: Minimum
+                                            value: !include samples/article-poa/v3/minimum.json
+                                        complete:
+                                            displayName: Complete
+                                            value: !include samples/article-poa/v3/complete.json
+                                        unpublishedMinimum:
+                                            displayName: PreviewMinimum
+                                            value: !include samples/article-poa/v3/unpublished-minimum.json
+                                        unpublishedComplete:
+                                            displayName: PreviewComplete
+                                            value: !include samples/article-poa/v3/unpublished-complete.json
+                                application/vnd.elife.article-poa+json;version=4:
+                                    schema: !include model/article-poa.v4.json
+                                    examples:
+                                        minimum:
+                                            displayName: Minimum
+                                            value: !include samples/article-poa/v4/minimum.json
+                                        complete:
+                                            displayName: Complete
+                                            value: !include samples/article-poa/v4/complete.json
+                                        unpublishedMinimum:
+                                            displayName: PreviewMinimum
+                                            value: !include samples/article-poa/v4/unpublished-minimum.json
+                                        unpublishedComplete:
+                                            displayName: PreviewComplete
+                                            value: !include samples/article-poa/v4/unpublished-complete.json
+                                application/vnd.elife.article-vor+json;version=7:
+                                    (deprecated):
+                                    schema: !include model/article-vor.v7.json
+                                    examples:
+                                        minimum:
+                                            displayName: Minimum
+                                            value: !include samples/article-vor/v7/minimum.json
+                                        complete:
+                                            displayName: Complete
+                                            value: !include samples/article-vor/v7/complete.json
+                                        unpublishedMinimum:
+                                            displayName: PreviewMinimum
+                                            value: !include samples/article-vor/v7/unpublished-minimum.json
+                                        unpublishedComplete:
+                                            displayName: PreviewComplete
+                                            value: !include samples/article-vor/v7/unpublished-complete.json
+                                        imageSocialOnly:
+                                            displayName: Image with social only
+                                            value: !include samples/article-vor/v7/image-social-only.json
+                                        imageThumbnailOnly:
+                                            displayName: Image with thumbnail only
+                                            value: !include samples/article-vor/v7/image-thumbnail-only.json
+                                        00569:
+                                            displayName: '00569'
+                                            value: !include samples/article-vor/v7/00569.json
+                                        15278:
+                                            displayName: '15278'
+                                            value: !include samples/article-vor/v7/15278.json
+                                        15691:
+                                            displayName: '15691'
+                                            value: !include samples/article-vor/v7/15691.json
+                                application/vnd.elife.article-vor+json;version=8:
+                                    schema: !include model/article-vor.v8.json
+                                    examples:
+                                        minimum:
+                                            displayName: Minimum
+                                            value: !include samples/article-vor/v8/minimum.json
+                                        complete:
+                                            displayName: Complete
+                                            value: !include samples/article-vor/v8/complete.json
+                                        unpublishedMinimum:
+                                            displayName: PreviewMinimum
+                                            value: !include samples/article-vor/v8/unpublished-minimum.json
+                                        unpublishedComplete:
+                                            displayName: PreviewComplete
+                                            value: !include samples/article-vor/v8/unpublished-complete.json
+                                        imageSocialOnly:
+                                            displayName: Image with social only
+                                            value: !include samples/article-vor/v8/image-social-only.json
+                                        imageThumbnailOnly:
+                                            displayName: Image with thumbnail only
+                                            value: !include samples/article-vor/v8/image-thumbnail-only.json
+                                        00569:
+                                            displayName: '00569'
+                                            value: !include samples/article-vor/v8/00569.json
+                                        15278:
+                                            displayName: '15278'
+                                            value: !include samples/article-vor/v8/15278.json
+                                        15691:
+                                            displayName: '15691'
+                                            value: !include samples/article-vor/v8/15691.json
+
+/blog-articles:
+    type: collection
+    description: |
+        Blog articles
+    get:
+        description: |
+            Get a list of articles, sorted by publication date.
+        is:
+          - paged: { resources: Articles }
+          - subjected: { resources: Articles }
+        responses:
+            200:
+                description: |
+                    List of articles, sorted by publication date.
+                body:
+                    application/vnd.elife.blog-article-list+json;version=1:
+                        schema: !include model/blog-article-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/blog-article-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/blog-article-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Article
+        description: |
+            Individual blog article.
+        uriParameters:
+            id:
+                description: |
+                    Article ID.
+                type: string
+        get:
+            description: |
+                Get an article.
+            responses:
+                200:
+                    description: |
+                        Article.
+                    body:
+                        application/vnd.elife.blog-article+json;version=1:
+                            (deprecated):
+                            schema: !include model/blog-article.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/blog-article/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/blog-article/v1/complete.json
+                        application/vnd.elife.blog-article+json;version=2:
+                            schema: !include model/blog-article.v2.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/blog-article/v2/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/blog-article/v2/complete.json
+
+/collections:
+    type: collection
+    description: |
+        Collections
+    get:
+        description: |
+            Get a list of collections, sorted by date.
+        is:
+          - paged: { resources: Collections }
+          - subjected: { resources: Collections }
+          - container: { resources: Collections }
+        responses:
+            200:
+                description: |
+                    List of collections, sorted by date.
+                body:
+                    application/vnd.elife.collection-list+json;version=1:
+                        schema: !include model/collection-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/collection-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/collection-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Collection
+        description: |
+            Individual collection.
+        uriParameters:
+            id:
+                description: |
+                    Collection ID.
+                type: string
+        get:
+            description: |
+                Get a collection.
+            responses:
+                200:
+                    description: |
+                        Collection.
+                    body:
+                        application/vnd.elife.collection+json;version=2:
+                            (deprecated):
+                            schema: !include model/collection.v2.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/collection/v2/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/collection/v2/complete.json
+                        application/vnd.elife.collection+json;version=3:
+                            (experimental):
+                            schema: !include model/collection.v3.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/collection/v3/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/collection/v3/complete.json
+
+/bioprotocol:
+    (experimental):
+    /article/{id}:
+        type: collection
+        description: BioProtocol protocol data
+        uriParameters:
+            id:
+                description: Article ID.
+                type: string
+        get:
+            description: BioProtocol protocol data for a specific article
+            responses:
+                200:
+                    description: BioProtocol data
+                    body:
+                        application/vnd.elife.bioprotocol+json;version=1:
+                            schema: !include model/bioprotocol.v1.json
+                            examples:
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/bioprotocol/v1/complete.json
+                                empty:
+                                    displayName: Empty
+                                    value: !include samples/bioprotocol/v1/empty.json
+
+/community:
+    type: collection
+    description: |
+        Community-relevant content
+    get:
+        description: |
+            Get a list of community-relevant content, sorted by date.
+        is:
+          - paged: { resources: Items }
+          - subjected: { resources: Items }
+        responses:
+            200:
+                description: |
+                    List of items.
+                body:
+                    application/vnd.elife.community-list+json;version=1:
+                        schema: !include model/community-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/community-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/community-list/v1/empty.json
+
+/covers:
+    type: collection
+    description: |
+        Covers
+    get:
+        description: |
+            Get a list of covers.
+        is:
+          - paged: { resources: Covers }
+          - dateRanged: { resources: Covers }
+        queryParameters:
+            sort:
+                description: |
+                    Sorting method.
+                type: string
+                required: false
+                default: date
+                enum:
+                  - date
+                  - page-views
+        responses:
+            200:
+                description: |
+                    List of covers.
+                body:
+                    application/vnd.elife.cover-list+json;version=1:
+                        schema: !include model/cover-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/cover-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/cover-list/v1/empty.json
+
+    /current:
+        type: collection
+        description: |
+            Current covers
+        get:
+            description: |
+                Get a list of current covers.
+            responses:
+                200:
+                    description: |
+                        List of current covers.
+                    body:
+                        application/vnd.elife.cover-list+json;version=1:
+                            schema: !include model/cover-list.v1.json
+                            example:
+                                value: !include samples/cover-list/v1/first-page.json
+
+/digests:
+    (experimental):
+    type: collection
+    description: |
+        Digests
+    get:
+        description: |
+            Get a list of digests, sorted by start date.
+        is:
+          - paged: { resources: Digests }
+        responses:
+            200:
+                description: |
+                    List of digests, sorted by start date.
+                body:
+                    application/vnd.elife.digest-list+json;version=1:
+                        schema: !include model/digest-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/digest-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/digest-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Digest
+        description: |
+            Individual digest.
+        uriParameters:
+            id:
+                description: |
+                    Digest ID.
+                type: string
+        get:
+            description: |
+                Get a digest.
+            responses:
+                200:
+                    description: |
+                        Digest.
+                    body:
+                        application/vnd.elife.digest+json;version=1:
+                            schema: !include model/digest.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/digest/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/digest/v1/complete.json
+        put:
+            description: |
+                Upsert a digest.
+            securedBy: [api-key]
+            body:
+                application/vnd.elife.digest+json;version=1:
+                    schema: !include model/digest.v1.json
+                    examples:
+                        minimum:
+                            displayName: Minimum
+                            value: !include samples/digest/v1/minimum.json
+                        complete:
+                            displayName: Complete
+                            value: !include samples/digest/v1/complete.json
+            responses:
+                204:
+                    description: |
+                        Digest has been created or updated.
+                400:
+                    description: Missing or invalid fields for digest.
+                    body:
+                        application/problem+json:
+                            schema: !include model/error.v1.json
+                            example: |
+                                {
+                                    "title": "Missing 'title'"
+                                }
+                403:
+                    description: Not authorized to add a digest.
+                    body:
+                        application/problem+json:
+                            schema: !include model/error.v1.json
+                            example: |
+                                {
+                                    "title": "Forbidden"
+                                }
+
+/events:
+    type: collection
+    description: |
+        Events
+    get:
+        description: |
+            Get a list of events, sorted by start date.
+        is:
+          - paged: { resources: Events }
+        queryParameters:
+            show:
+                description: |
+                    Type of events to show.
+                type: string
+                required: false
+                default: all
+                enum:
+                  - all
+                  - closed
+                  - open
+        responses:
+            200:
+                description: |
+                    List of events, sorted by start date.
+                body:
+                    application/vnd.elife.event-list+json;version=1:
+                        schema: !include model/event-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/event-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/event-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Event
+        description: |
+            Individual event.
+        uriParameters:
+            id:
+                description: |
+                    Event ID.
+                type: string
+        get:
+            description: |
+                Get an event.
+            responses:
+                200:
+                    description: |
+                        Event.
+                    body:
+                        application/vnd.elife.event+json;version=1:
+                            (deprecated):
+                            schema: !include model/event.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/event/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/event/v1/complete.json
+                                complete-external:
+                                    displayName: Complete external event
+                                    value: !include samples/event/v1/complete-external.json
+                        application/vnd.elife.event+json;version=2:
+                            schema: !include model/event.v2.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/event/v2/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/event/v2/complete.json
+                                complete-external:
+                                    displayName: Complete external event
+                                    value: !include samples/event/v2/complete-external.json
+
+/highlights/{list}:
+    type: collection
+    description: |
+        Highlights
+    uriParameters:
+        list:
+            description: |
+                List name.
+            type: string
+    get:
+        description: |
+            Get highlights list.
+        is:
+          - paged: { resources: Highlights }
+        responses:
+            200:
+                body:
+                    application/vnd.elife.highlight-list+json;version=2:
+                        (deprecated):
+                        schema: !include model/highlight-list.v2.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/highlight-list/v2/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/highlight-list/v2/empty.json
+                    application/vnd.elife.highlight-list+json;version=3:
+                        schema: !include model/highlight-list.v3.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/highlight-list/v3/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/highlight-list/v3/empty.json
+
+    /current:
+        description: |
+            Get current highlights.
+        get:
+            description: |
+                Get a list of current highlights.
+            responses:
+                200:
+                    description: |
+                        List of current highlights.
+                    body:
+                        application/vnd.elife.highlight-list+json;version=3:
+                            schema: !include model/highlight-list.v3.json
+                            example:
+                                value: !include samples/highlight-list/v3/first-page.json
+/interviews:
+    type: collection
+    description: |
+        Interviews
+    get:
+        description: |
+            Get a list of interviews, sorted by publication date.
+        is:
+          - paged: { resources: Interviews }
+        responses:
+            200:
+                description: |
+                    List of interviews, sorted by publication date.
+                body:
+                    application/vnd.elife.interview-list+json;version=1:
+                        schema: !include model/interview-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/interview-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/interview-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Interview
+        description: |
+            Individual interview.
+        uriParameters:
+            id:
+                description: |
+                    Interview ID.
+                type: string
+        get:
+            description: |
+                Get an interview.
+            responses:
+                200:
+                    description: |
+                        Interview.
+                    body:
+                        application/vnd.elife.interview+json;version=1:
+                            (deprecated):
+                            schema: !include model/interview.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/interview/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/interview/v1/complete.json
+                        application/vnd.elife.interview+json;version=2:
+                            schema: !include model/interview.v2.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/interview/v2/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/interview/v2/complete.json
+                                imageSocialOnly:
+                                    displayName: Image with social only
+                                    value: !include samples/interview/v2/image-social-only.json
+                                imageThumbnailOnly:
+                                    displayName: Image with thumbnail only
+                                    value: !include samples/interview/v2/image-thumbnail-only.json
+
+/job-adverts:
+    type: collection
+    description: |
+        Job adverts
+    get:
+        description: |
+            Get a list of job adverts, sorted by publication date.
+        is:
+          - paged: { resources: Job adverts }
+        queryParameters:
+            show:
+                description: |
+                    Type of job adverts to show.
+                type: string
+                required: false
+                default: all
+                enum:
+                  - all
+                  - closed
+                  - open
+        responses:
+            200:
+                description: |
+                    List of job adverts, sorted by publication date.
+                body:
+                    application/vnd.elife.job-advert-list+json;version=1:
+                        schema: !include model/job-advert-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/job-advert-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/job-advert-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Job Advert
+        description: |
+            Individual job advert.
+        uriParameters:
+            id:
+                description: |
+                    Job advert ID.
+                type: string
+        get:
+            description: |
+                Get a job advert.
+            responses:
+                200:
+                    description: |
+                        Job advert.
+                    body:
+                        application/vnd.elife.job-advert+json;version=1:
+                            schema: !include model/job-advert.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/job-advert/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/job-advert/v1/complete.json
+
+/labs-posts:
+    type: collection
+    description: |
+        Labs posts
+    get:
+        description: |
+            Get a list of labs posts, sorted by publication date.
+        is:
+          - paged: { resources: Posts }
+        responses:
+            200:
+                description: |
+                    List of labs posts, sorted by publication date.
+                body:
+                    application/vnd.elife.labs-post-list+json;version=1:
+                        schema: !include model/labs-post-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/labs-post-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/labs-post-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Post
+        description: |
+            Individual Labs post.
+        uriParameters:
+            id:
+                description: |
+                    Post ID.
+                type: string
+        get:
+            description: |
+                Get an post.
+            responses:
+                200:
+                    description: |
+                        Post.
+                    body:
+                        application/vnd.elife.labs-post+json;version=1:
+                            (deprecated):
+                            schema: !include model/labs-post.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/labs-post/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/labs-post/v1/complete.json
+                        application/vnd.elife.labs-post+json;version=2:
+                            schema: !include model/labs-post.v2.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/labs-post/v2/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/labs-post/v2/complete.json
+
+/metrics/{type}/{id}/citations:
+    type: collection
+    description: |
+        Citation metrics
+    uriParameters:
+        type:
+            description: |
+                Content type.
+            type: string
+            enum:
+              - article
+        id:
+            description: |
+                Content ID.
+            type: string
+    get:
+        description: |
+            Get citation metrics for a piece of content
+        responses:
+            200:
+                body:
+                    application/vnd.elife.metric-citations+json;version=1:
+                        schema: !include model/metric-citations.v1.json
+                        example:
+                            value: !include samples/metric-citations/v1/complete.json
+    /version/{version}:
+        type: collection
+        description: |
+            Version citation metrics
+        uriParameters:
+            version:
+                description: |
+                    Article version number.
+                type: integer
+                minimum: 1
+        get:
+            description: |
+                Get citation metrics for an article version
+            responses:
+                200:
+                    body:
+                        application/vnd.elife.metric-citations+json;version=1:
+                            schema: !include model/metric-citations.v1.json
+                            example:
+                                value: !include samples/metric-citations/v1/complete.json
+
+/metrics/{type}/{id}/{metric}:
+    type: collection
+    description: |
+        Metrics
+    uriParameters:
+        type:
+            description: |
+                Content type.
+            type: string
+            enum:
+              - article
+              - blog-article
+              - collection
+              - digest
+              - event
+              - interview
+              - labs-post
+              - press-package
+        id:
+            description: |
+                Content ID.
+            type: string
+        metric:
+            description: |
+                Metric.
+            type: string
+            enum:
+              - downloads
+              - page-views
+    get:
+        description: |
+            Get a metric for a piece of content
+        is:
+          - paged: { resources: Time periods }
+        queryParameters:
+            by:
+                description: |
+                    Time period.
+                type: string
+                required: false
+                default: month
+                enum:
+                  - day
+                  - month
+        responses:
+            200:
+                body:
+                    application/vnd.elife.metric-time-period+json;version=1:
+                        schema: !include model/metric-time-period.v1.json
+                        examples:
+                            by-day:
+                                displayName: By day
+                                value: !include samples/metric-time-period/v1/by-day.json
+                            by-month:
+                                displayName: By month
+                                value: !include samples/metric-time-period/v1/by-month.json
+
+/people:
+    type: collection
+    description: |
+        eLife people
+    get:
+        description: |
+            Get a list of people, sorted by surname then given name.
+        is:
+          - paged: { resources: People }
+          - subjected: { resources: People }
+        queryParameters:
+            type[]:
+                description: |
+                    Only include people with one of the specified types.
+                type: string[]
+                required: false
+                example: [director]
+        responses:
+            200:
+                description: |
+                    List of people, sorted by surname then given name.
+                body:
+                    application/vnd.elife.person-list+json;version=1:
+                        schema: !include model/person-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/person-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/person-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Person
+        description: |
+            Individual person.
+        uriParameters:
+            id:
+                description: |
+                    Person ID.
+                type: string
+        get:
+            description: |
+                Get a person.
+            responses:
+                200:
+                    description: |
+                        Person.
+                    body:
+                        application/vnd.elife.person+json;version=1:
+                            schema: !include model/person.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/person/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/person/v1/complete.json
+
+/podcast-episodes:
+    type: collection
+    description: |
+        Podcast episodes
+    get:
+        description: |
+            Get a list of episodes, sorted by number.
+        is:
+          - paged: { resources: Episodes }
+          - container: { resources: Episodes }
+        responses:
+            200:
+                description: |
+                    List of episodes, sorted by number.
+                body:
+                    application/vnd.elife.podcast-episode-list+json;version=1:
+                        schema: !include model/podcast-episode-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/podcast-episode-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/podcast-episode-list/v1/empty.json
+
+    /{number}:
+        type:
+            item:
+                resource: Episode
+        description: |
+            Individual podcast episode.
+        uriParameters:
+            number:
+                description: |
+                    Episode number.
+                type: integer
+                minimum: 1
+        get:
+            description: |
+                Get an episode.
+            responses:
+                200:
+                    description: |
+                        Episode.
+                    body:
+                        application/vnd.elife.podcast-episode+json;version=1:
+                            schema: !include model/podcast-episode.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/podcast-episode/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/podcast-episode/v1/complete.json
+
+/press-packages:
+    type: collection
+    description: |
+        Press packages
+    get:
+        description: |
+            Get a list of press packages, sorted by publication date.
+        is:
+          - paged: { resources: Press packages }
+          - subjected: { resources: Press packages }
+        responses:
+            200:
+                description: |
+                    List of press packages, sorted by publication date.
+                body:
+                    application/vnd.elife.press-package-list+json;version=1:
+                        schema: !include model/press-package-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/press-package-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/press-package-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Press package
+        description: |
+            Individual press package.
+        uriParameters:
+            id:
+                description: |
+                    Press package ID.
+                type: string
+        get:
+            description: |
+                Get a press package.
+            responses:
+                200:
+                    description: |
+                        Press package.
+                    body:
+                        application/vnd.elife.press-package+json;version=3:
+                            (deprecated):
+                            schema: !include model/press-package.v3.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/press-package/v3/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/press-package/v3/complete.json
+                        application/vnd.elife.press-package+json;version=4:
+                            schema: !include model/press-package.v4.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/press-package/v4/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/press-package/v4/complete.json
+
+/profiles:
+    type: collection
+    description: |
+        Profiles
+    get:
+        description: |
+            Get a list of profiles, sorted by surname then given name.
+        is:
+          - paged: { resources: Profiles }
+        responses:
+            200:
+                description: |
+                    List of profiles, sorted by surname then given name.
+                body:
+                    application/vnd.elife.profile-list+json;version=1:
+                        schema: !include model/profile-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/profile-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/profile-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Profile
+        description: |
+            Individual profile.
+        uriParameters:
+            id:
+                description: |
+                    Profile ID.
+                type: string
+        get:
+            description: |
+                Get a profile.
+            responses:
+                200:
+                    description: |
+                        Profile.
+                    body:
+                        application/vnd.elife.profile+json;version=1:
+                            schema: !include model/profile.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/profile/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/profile/v1/complete.json
+
+/promotional-collections:
+    type: collection
+    description: |
+        Promotional collections
+    get:
+        description: |
+            Get a list of promotional collections, sorted by date.
+        is:
+          - paged: { resources: Promotional collections }
+          - subjected: { resources: Promotional collections }
+          - container: { resources: Promotional collections }
+        responses:
+            200:
+                description: |
+                    List of promotional collections, sorted by date.
+                body:
+                    application/vnd.elife.promotional-collection-list+json;version=1:
+                        schema: !include model/promotional-collection-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/promotional-collection-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/promotional-collection-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Promotional collection
+        description: |
+            Individual promotional collection.
+        uriParameters:
+            id:
+                description: |
+                    Promotional collection ID.
+                type: string
+        get:
+            description: |
+                Get a promotional collection.
+            responses:
+                200:
+                    description: |
+                        Promotional collection.
+                    body:
+                        application/vnd.elife.promotional-collection+json;version=1:
+                            (deprecated):
+                            schema: !include model/promotional-collection.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/promotional-collection/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/promotional-collection/v1/complete.json
+                        application/vnd.elife.promotional-collection+json;version=2:
+                            schema: !include model/promotional-collection.v2.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/promotional-collection/v2/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/promotional-collection/v2/complete.json
+
+/recommendations/{type}/{id}:
+    type: collection
+    description: |
+        Recommendations
+    uriParameters:
+        type:
+            description: |
+                Content type.
+            type: string
+            enum:
+              - article
+        id:
+            description: |
+                Content ID.
+            type: string
+    get:
+        description: |
+            Get a list of recommendations.
+        is:
+          - paged: { resources: Recommendations }
+        responses:
+            200:
+                body:
+                    application/vnd.elife.recommendations+json;version=2:
+                        schema: !include model/recommendations.v2.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/recommendations/v2/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/recommendations/v2/empty.json
+
+                    application/vnd.elife.recommendations+json;version=3:
+                        (experimental):
+                        schema: !include model/recommendations.v3.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/recommendations/v3/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/recommendations/v3/empty.json
+
+/reviewed-preprints:
+    type: collection
+    description: |
+        Reviewed preprints
+    get:
+        description: |
+            Get a list of Reviewed preprints, sorted by date.
+        is:
+          - paged: { resources: Reviewed preprints }
+          - dateRanged: { resources: Reviewed preprints }
+        responses:
+            200:
+                description: |
+                    Get a list of Reviewed preprints, sorted by date.
+                body:
+                    application/vnd.elife.reviewed-preprint-list+json;version=1:
+                        schema: !include model/reviewed-preprint-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/reviewed-preprint-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/reviewed-preprint-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Reviewed preprint
+        description: |
+            Latest version of an individual Reviewed preprint.
+        uriParameters:
+            id:
+                description: |
+                    Reviewed preprint ID.
+                type: string
+        get:
+            description: |
+                Get a reviewed preprint.
+            responses:
+                200:
+                    description: |
+                        Reviewed preprint latest version.
+                    body:
+                        application/vnd.elife.reviewed-preprint+json;version=1:
+                            schema: !include model/reviewed-preprint.v1.json
+                            examples:
+                                80494:
+                                    displayName: '80494'
+                                    value: !include samples/reviewed-preprint/v1/80494.json
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/reviewed-preprint/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/reviewed-preprint/v1/complete.json
+
+/search:
+    type: collection
+    description: |
+        Search
+    get:
+        description: |
+            Search.
+        is:
+          - paged: { resources: Results }
+          - subjected: { resources: Results }
+          - dateRanged: { resources: Results }
+        queryParameters:
+            for:
+                description: |
+                    Search term
+                type: string
+                required: true
+                example: Plasmodium falciparum
+            sort:
+                description: |
+                    Sorting method.
+                type: string
+                required: false
+                default: relevance
+                enum:
+                  - relevance
+                  - date
+            type[]:
+                description: |
+                    Only include results of the specified types.
+                type: array
+                items:
+                    type: string
+                    enum:
+                      - correction
+                      - editorial
+                      - expression-concern
+                      - feature
+                      - insight
+                      - research-advance
+                      - research-article
+                      - research-communication
+                      - retraction
+                      - registered-report
+                      - replication-study
+                      - review-article
+                      - scientific-correspondence
+                      - short-report
+                      - tools-resources
+                      - blog-article
+                      - collection
+                      - interview
+                      - labs-post
+                      - podcast-episode
+                      - reviewed-preprint
+                required: false
+            elifeAssessmentSignificance[]:
+                description: |
+                    Only include results of the specified significance terms (see below for exceptions to this rule).
+                    'not-applicable' means the article does not have an elifeAssessment
+                    'not-assigned' means the article has an elifeAssessment but no significance term has been assigned
+                type: array
+                items:
+                    type: string
+                    enum:
+                      - landmark
+                      - fundamental
+                      - important
+                      - valuable
+                      - useful
+                      - not-applicable
+                      - not-assigned
+                required: false
+            elifeAssessmentStrength[]:
+                description: |
+                    Only include results of the strength terms (see below for exceptions to this rule).
+                    'not-applicable' means the article does not have an elifeAssessment
+                    'not-assigned' means the article has an elifeAssessment but no strength term has been assigned
+                type: array
+                items:
+                    type: string
+                    enum:
+                      - exceptional
+                      - compelling
+                      - convincing
+                      - solid
+                      - incomplete
+                      - inadequate
+                      - not-applicable
+                      - not-assigned
+                required: false
+        responses:
+            200:
+                description: |
+                    List of results.
+                body:
+                    application/vnd.elife.search+json;version=1:
+                        (deprecated):
+                        schema: !include model/search.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/search/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/search/v1/empty.json
+                    application/vnd.elife.search+json;version=2:
+                        schema: !include model/search.v2.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/search/v2/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/search/v2/empty.json
+
+/subjects:
+    type: collection
+    description: |
+        Subjects
+    get:
+        description: |
+            Get a list of subjects, sorted by name.
+        is:
+          - paged: { resources: Subjects }
+        responses:
+            200:
+                description: |
+                    List of subjects, sorted by number.
+                body:
+                    application/vnd.elife.subject-list+json;version=1:
+                        schema: !include model/subject-list.v1.json
+                        examples:
+                            paginated:
+                                displayName: First page
+                                description: |
+                                    List is split over two pages.
+                                value: !include samples/subject-list/v1/first-page.json
+                            empty:
+                                displayName: Empty list
+                                description: |
+                                    Demonstration of the list being empty (the first page will always return a valid result).
+                                value: !include samples/subject-list/v1/empty.json
+
+    /{id}:
+        type:
+            item:
+                resource: Subject
+        description: |
+            Individual subject.
+        uriParameters:
+            id:
+                description: |
+                    Subject ID.
+                type: string
+        get:
+            description: |
+                Get a subject.
+            responses:
+                200:
+                    description: |
+                        Subject.
+                    body:
+                        application/vnd.elife.subject+json;version=1:
+                            schema: !include model/subject.v1.json
+                            examples:
+                                minimum:
+                                    displayName: Minimum
+                                    value: !include samples/subject/v1/minimum.json
+                                complete:
+                                    displayName: Complete
+                                    value: !include samples/subject/v1/complete.json

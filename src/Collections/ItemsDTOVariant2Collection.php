@@ -1,0 +1,11 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElifeSDK\Collections;
+
+/** @extends \Dmorenof\SdkRuntime\TypedArray<\ElifeSDK\DTOs\ItemsDTOVariant2DTO> */
+final class ItemsDTOVariant2Collection extends \Dmorenof\SdkRuntime\TypedArray
+{
+    protected string $expected_type = \ElifeSDK\DTOs\ItemsDTOVariant2DTO::class;
+}
