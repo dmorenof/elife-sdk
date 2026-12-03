@@ -1,9 +1,9 @@
 {
-    "name": "dmorenof/elife-sdk",
+    "name": "sdk-generator/elife-sdk",
     "description": "Unofficial PHP SDK for the eLife API: research articles, reviewed preprints, digests, collections, events and more from the eLife open-access journal. Generated from eLife's published RAML.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/dmorenof/elife-sdk",
+    "homepage": "https://github.com/sdk-generator/elife-sdk",
     "keywords": [
         "sdk",
         "api-client",
@@ -21,8 +21,11 @@
         }
     ],
     "require": {
-        "dmorenof/sdk-runtime": "^1.14.1",
+        "sdk-generator/sdk-runtime": "^1.15.0",
         "php": "^8.4"
+    },
+    "replace": {
+        "dmorenof/elife-sdk": "self.version"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.5",
