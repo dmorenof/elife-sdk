@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\LabsPosts\ById\Get;
 /**
  * Labs post
  */
-final class LabsPostsByIdResponse extends \Dmorenof\SdkRuntime\DTO
+final class LabsPostsByIdResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

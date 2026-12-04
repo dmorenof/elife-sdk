@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Covers\Get;
 
-final class CoversItemsResponse extends \Dmorenof\SdkRuntime\DTO
+final class CoversItemsResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'image',

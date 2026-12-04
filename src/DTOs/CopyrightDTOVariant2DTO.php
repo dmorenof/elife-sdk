@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-final class CopyrightDTOVariant2DTO extends \Dmorenof\SdkRuntime\DTO
+final class CopyrightDTOVariant2DTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'holder',

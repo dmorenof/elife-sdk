@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\People\ById\Get\AllOfResponse;
 
-final class AllOfResponseNameResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfResponseNameResponse extends \SDKGenerator\Runtime\DTO
 {
     /**
      * The given names of the person.

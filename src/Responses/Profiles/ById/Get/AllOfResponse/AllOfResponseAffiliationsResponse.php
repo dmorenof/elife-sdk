@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Profiles\ById\Get\AllOfResponse;
 
-final class AllOfResponseAffiliationsResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfResponseAffiliationsResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'access',

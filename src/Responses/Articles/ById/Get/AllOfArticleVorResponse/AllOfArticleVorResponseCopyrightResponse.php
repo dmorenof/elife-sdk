@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Articles\ById\Get\AllOfArticleVorResponse;
 
-final class AllOfArticleVorResponseCopyrightResponse extends \Dmorenof\SdkRuntime\OneOf
+final class AllOfArticleVorResponseCopyrightResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\Responses\AllOfAllOfArticleVorResponseCopyrightResponseVariant1\CopyrightVariant1Response::class, \ElifeSDK\Responses\AllOfAllOfArticleVorResponseCopyrightResponseVariant2\CopyrightVariant2Response::class];
     protected const array BRANCH_SCHEMAS = [

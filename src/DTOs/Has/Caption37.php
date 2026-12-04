@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Has;
 /**
  * Has caption
  */
-class Caption37 extends \Dmorenof\SdkRuntime\DTO
+class Caption37 extends \SDKGenerator\Runtime\DTO
 {
     protected const array VALIDATION = [
         'caption' => [

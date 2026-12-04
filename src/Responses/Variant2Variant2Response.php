@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses;
 
-final class Variant2Variant2Response extends \Dmorenof\SdkRuntime\DTO
+final class Variant2Variant2Response extends \SDKGenerator\Runtime\DTO
 {
     protected const array VALIDATION = [
         'authorLine' => [
@@ -150,7 +150,7 @@ final class Variant2Variant2Response extends \Dmorenof\SdkRuntime\DTO
             'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\AllOfItemsVariant2ResponseVariant2\AllOfItemsVariant2ResponseVariant2StageEnum::from($value) : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\AllOfItemsVariant2ResponseVariant2\AllOfItemsVariant2ResponseVariant2StatusEnum::from($value) : parent::assignMember($name, $value),
             'statusDate' => is_string($value) ? $this->statusDate = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'titlePrefix' => is_string($value) ? $this->titlePrefix = $value : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\AllOfItemsVariant2ResponseVariant2\AllOfItemsVariant2ResponseVariant2TypeEnum::from($value) : parent::assignMember($name, $value),

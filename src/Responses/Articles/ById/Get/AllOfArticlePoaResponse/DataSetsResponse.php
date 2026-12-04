@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Articles\ById\Get\AllOfArticlePoaResponse;
 
-final class DataSetsResponse extends \Dmorenof\SdkRuntime\DTO
+final class DataSetsResponse extends \SDKGenerator\Runtime\DTO
 {
     public \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection $availability;
     public \ElifeSDK\Collections\Article\DataSets\GeneratedCollection $generated;
@@ -13,9 +13,9 @@ final class DataSetsResponse extends \Dmorenof\SdkRuntime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'availability' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->availability = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
-            'generated' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->generated = new \ElifeSDK\Collections\Article\DataSets\GeneratedCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\DataSet::class)) : parent::assignMember($name, $value),
-            'used' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->used = new \ElifeSDK\Collections\Article\DataSets\GeneratedCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\DataSet::class)) : parent::assignMember($name, $value),
+            'availability' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->availability = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'generated' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->generated = new \ElifeSDK\Collections\Article\DataSets\GeneratedCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\DataSet::class)) : parent::assignMember($name, $value),
+            'used' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->used = new \ElifeSDK\Collections\Article\DataSets\GeneratedCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\DataSet::class)) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };
     }

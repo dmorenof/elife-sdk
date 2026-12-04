@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Funding\AwardsItem;
 
-final class RecipientsDTO extends \Dmorenof\SdkRuntime\OneOf
+final class RecipientsDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\RecipientsDTOVariant1DTO::class, \ElifeSDK\DTOs\RecipientsDTOVariant2DTO::class];
     protected const array BRANCH_SCHEMAS = [

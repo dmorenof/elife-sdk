@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Quote
  */
-final class Quote extends \Dmorenof\SdkRuntime\DTO
+final class Quote extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'text',
@@ -33,7 +33,7 @@ final class Quote extends \Dmorenof\SdkRuntime\DTO
     {
         match ($name) {
             'cite' => is_string($value) ? $this->cite = $value : parent::assignMember($name, $value),
-            'text' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->text = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'text' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->text = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Quote\TypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

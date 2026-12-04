@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\AllOfAllOfArticleVorResponseCopyrightResponse2Variant1;
 
-final class Response2Variant1Response extends \Dmorenof\SdkRuntime\DTO
+final class Response2Variant1Response extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'license',

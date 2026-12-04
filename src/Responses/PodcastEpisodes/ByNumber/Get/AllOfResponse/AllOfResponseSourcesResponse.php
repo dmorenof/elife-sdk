@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\PodcastEpisodes\ByNumber\Get\AllOfResponse;
 
-final class AllOfResponseSourcesResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfResponseSourcesResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'mediaType',

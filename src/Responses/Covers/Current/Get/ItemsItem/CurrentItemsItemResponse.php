@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Covers\Current\Get\ItemsItem;
 
-final class CurrentItemsItemResponse extends \Dmorenof\SdkRuntime\OneOf
+final class CurrentItemsItemResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Article\PoASnippet::class, \ElifeSDK\DTOs\Article\VoRSnippet::class, \ElifeSDK\Responses\OneOfCurrentItemsItemResponseVariant3\ItemsVariant3Response::class];
     protected const array BRANCH_SCHEMAS = [

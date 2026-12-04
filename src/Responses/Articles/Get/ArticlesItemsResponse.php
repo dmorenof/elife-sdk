@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Articles\Get;
 
-final class ArticlesItemsResponse extends \Dmorenof\SdkRuntime\OneOf
+final class ArticlesItemsResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Article\PoASnippet::class, \ElifeSDK\DTOs\Article\VoRSnippet::class];
     protected const array BRANCH_SCHEMAS = [

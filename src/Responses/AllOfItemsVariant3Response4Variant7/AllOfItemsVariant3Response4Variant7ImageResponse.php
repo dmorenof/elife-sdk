@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\AllOfItemsVariant3Response4Variant7;
 
-final class AllOfItemsVariant3Response4Variant7ImageResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfItemsVariant3Response4Variant7ImageResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'thumbnail',

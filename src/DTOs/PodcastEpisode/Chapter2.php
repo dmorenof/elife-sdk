@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\PodcastEpisode;
 /**
  * Podcast episode chapter
  */
-final class Chapter2 extends \Dmorenof\SdkRuntime\DTO
+final class Chapter2 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'number',

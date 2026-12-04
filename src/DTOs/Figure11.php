@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Figure
  */
-final class Figure11 extends \Dmorenof\SdkRuntime\DTO
+final class Figure11 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'assets',

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Funding2\AwardsItem;
 
-final class SourceDTO extends \Dmorenof\SdkRuntime\DTO
+final class SourceDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'name',

@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Annual report
  */
-final class AnnualReport extends \Dmorenof\SdkRuntime\DTO
+final class AnnualReport extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'title',

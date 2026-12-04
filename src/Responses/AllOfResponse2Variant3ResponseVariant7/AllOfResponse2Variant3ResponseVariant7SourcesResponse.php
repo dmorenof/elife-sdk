@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\AllOfResponse2Variant3ResponseVariant7;
 
-final class AllOfResponse2Variant3ResponseVariant7SourcesResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfResponse2Variant3ResponseVariant7SourcesResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'mediaType',

@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Has;
 /**
  * Has attribution
  */
-class Attribution extends \Dmorenof\SdkRuntime\DTO
+class Attribution extends \SDKGenerator\Runtime\DTO
 {
     public \ElifeSDK\Collections\StringCollection $attribution;
 

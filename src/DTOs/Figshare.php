@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Figshare
  */
-final class Figshare extends \Dmorenof\SdkRuntime\DTO
+final class Figshare extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'height',

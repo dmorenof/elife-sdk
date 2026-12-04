@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Event;
 /**
  * Event snippet
  */
-final class Snippet6 extends \Dmorenof\SdkRuntime\DTO
+final class Snippet6 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'ends',

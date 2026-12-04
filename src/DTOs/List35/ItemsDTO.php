@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\List35;
 
-final class ItemsDTO extends \Dmorenof\SdkRuntime\OneOf
+final class ItemsDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = ['string', 'array'];
     protected const array BRANCH_SCHEMAS = [

@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\Events\ById\Get;
 /**
  * Event
  */
-final class EventsByIdResponse extends \Dmorenof\SdkRuntime\DTO
+final class EventsByIdResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'ends',

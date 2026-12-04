@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Figure35;
 
-final class AssetsDTO extends \Dmorenof\SdkRuntime\OneOf
+final class AssetsDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\AllOfAssetsDTO3Variant1\DTO3Variant1DTO::class, \ElifeSDK\DTOs\AllOfAssetsDTO3Variant2\DTO3Variant2DTO::class, \ElifeSDK\DTOs\AllOfAssetsDTO3Variant3\DTO3Variant3DTO::class];
     protected const array BRANCH_SCHEMAS = [

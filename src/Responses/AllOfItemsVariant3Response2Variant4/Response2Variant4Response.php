@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\AllOfItemsVariant3Response2Variant4;
 
-final class Response2Variant4Response extends \Dmorenof\SdkRuntime\DTO
+final class Response2Variant4Response extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

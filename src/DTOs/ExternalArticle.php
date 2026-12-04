@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * External article
  */
-final class ExternalArticle extends \Dmorenof\SdkRuntime\DTO
+final class ExternalArticle extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'articleTitle',

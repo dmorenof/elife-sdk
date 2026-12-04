@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Interview;
 /**
  * Interview snippet
  */
-final class Snippet9 extends \Dmorenof\SdkRuntime\DTO
+final class Snippet9 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

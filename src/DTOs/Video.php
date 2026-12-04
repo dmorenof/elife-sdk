@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Video
  */
-final class Video extends \Dmorenof\SdkRuntime\DTO
+final class Video extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'height',

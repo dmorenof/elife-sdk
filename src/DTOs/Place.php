@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Place
  */
-final class Place extends \Dmorenof\SdkRuntime\DTO
+final class Place extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'name',

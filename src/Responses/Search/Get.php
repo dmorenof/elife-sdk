@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\Search;
 /**
  * Search results
  */
-final class Get extends \Dmorenof\SdkRuntime\DTO
+final class Get extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'items',

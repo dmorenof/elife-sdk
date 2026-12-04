@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Articles\ById\Versions\ByVersion\Get\AllOfArticleVorResponse;
 
-final class AllOfArticleVorResponseAbstractResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfArticleVorResponseAbstractResponse extends \SDKGenerator\Runtime\DTO
 {
     public string $doi;
 

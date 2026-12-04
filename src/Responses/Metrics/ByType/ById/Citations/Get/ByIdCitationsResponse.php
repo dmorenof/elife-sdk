@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Metrics\ByType\ById\Citations\Get;
 
-final class ByIdCitationsResponse extends \Dmorenof\SdkRuntime\DTO
+final class ByIdCitationsResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'citations',

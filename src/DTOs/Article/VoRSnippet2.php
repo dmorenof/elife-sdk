@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Article;
 /**
  * Article VoR snippet
  */
-final class VoRSnippet2 extends \Dmorenof\SdkRuntime\DTO
+final class VoRSnippet2 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'doi',
@@ -191,7 +191,7 @@ final class VoRSnippet2 extends \Dmorenof\SdkRuntime\DTO
             'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\Article\VoRSnippet2\StageEnum::from($value) : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Article\VoRSnippet2\StatusEnum::from($value) : parent::assignMember($name, $value),
             'statusDate' => is_string($value) ? $this->statusDate = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'titlePrefix' => is_string($value) ? $this->titlePrefix = $value : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Article\VoRSnippet2\TypeEnum::from($value) : parent::assignMember($name, $value),

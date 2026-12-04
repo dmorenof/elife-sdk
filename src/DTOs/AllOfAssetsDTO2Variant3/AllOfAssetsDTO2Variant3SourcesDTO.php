@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\AllOfAssetsDTO2Variant3;
 
-final class AllOfAssetsDTO2Variant3SourcesDTO extends \Dmorenof\SdkRuntime\DTO
+final class AllOfAssetsDTO2Variant3SourcesDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'mediaType',

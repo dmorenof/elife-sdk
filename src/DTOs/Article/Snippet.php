@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Article;
 /**
  * Article snippet
  */
-class Snippet extends \Dmorenof\SdkRuntime\DTO
+class Snippet extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'doi',
@@ -153,7 +153,7 @@ class Snippet extends \Dmorenof\SdkRuntime\DTO
             'researchOrganisms' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->researchOrganisms = new \ElifeSDK\Collections\Article\Snippet\ResearchOrganismsCollection($value) : parent::assignMember($name, $value),
             'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\Article\Snippet\StageEnum::from($value) : parent::assignMember($name, $value),
             'statusDate' => is_string($value) ? $this->statusDate = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'titlePrefix' => is_string($value) ? $this->titlePrefix = $value : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Article\Snippet\TypeEnum::from($value) : parent::assignMember($name, $value),

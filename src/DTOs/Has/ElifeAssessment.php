@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Has;
 /**
  * Has elifeAssessment
  */
-class ElifeAssessment extends \Dmorenof\SdkRuntime\DTO
+class ElifeAssessment extends \SDKGenerator\Runtime\DTO
 {
     public \ElifeSDK\DTOs\Has\ElifeAssessment\ElifeAssessmentDTO $elifeAssessment;
 }

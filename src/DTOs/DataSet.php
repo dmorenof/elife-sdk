@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Data set
  */
-final class DataSet extends \Dmorenof\SdkRuntime\DTO
+final class DataSet extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'authors',

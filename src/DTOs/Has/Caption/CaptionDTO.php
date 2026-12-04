@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Has\Caption;
 
-final class CaptionDTO extends \Dmorenof\SdkRuntime\OneOf
+final class CaptionDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\MathML::class, \ElifeSDK\DTOs\Paragraph::class, \ElifeSDK\DTOs\DTO5Variant3DTO::class];
     protected const array BRANCH_SCHEMAS = [

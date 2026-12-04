@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Person21;
 
-final class EmailAddressesDTO extends \Dmorenof\SdkRuntime\DTO
+final class EmailAddressesDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'access',

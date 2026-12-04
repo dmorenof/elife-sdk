@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Type
  */
-final class Type extends \Dmorenof\SdkRuntime\DTO
+final class Type extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

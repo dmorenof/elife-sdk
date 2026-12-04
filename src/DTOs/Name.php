@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Name
  */
-final class Name extends \Dmorenof\SdkRuntime\DTO
+final class Name extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'index',

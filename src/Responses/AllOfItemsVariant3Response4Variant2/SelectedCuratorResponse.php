@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\AllOfItemsVariant3Response4Variant2;
 
-final class SelectedCuratorResponse extends \Dmorenof\SdkRuntime\DTO
+final class SelectedCuratorResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

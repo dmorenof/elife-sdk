@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\Articles\ById\Get;
 /**
  * Article VoR
  */
-final class ArticleVorResponse extends \Dmorenof\SdkRuntime\DTO
+final class ArticleVorResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'body',
@@ -265,7 +265,7 @@ final class ArticleVorResponse extends \Dmorenof\SdkRuntime\DTO
             'doi' => is_string($value) ? $this->doi = $value : parent::assignMember($name, $value),
             'doiVersion' => is_string($value) ? $this->doiVersion = $value : parent::assignMember($name, $value),
             'elocationId' => is_string($value) ? $this->elocationId = $value : parent::assignMember($name, $value),
-            'ethics' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->ethics = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'ethics' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->ethics = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'figuresPdf' => is_string($value) ? $this->figuresPdf = $value : parent::assignMember($name, $value),
             'funding' => $value instanceof \stdClass ? $this->funding = new \ElifeSDK\DTOs\Funding2($value) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
@@ -279,7 +279,7 @@ final class ArticleVorResponse extends \Dmorenof\SdkRuntime\DTO
             'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseStageEnum::from($value) : parent::assignMember($name, $value),
             'status' => is_string($value) ? $this->status = \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseStatusEnum::from($value) : parent::assignMember($name, $value),
             'statusDate' => is_string($value) ? $this->statusDate = $value : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'titlePrefix' => is_string($value) ? $this->titlePrefix = $value : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Articles\ById\Get\AllOfArticleVorResponse\AllOfArticleVorResponseTypeEnum::from($value) : parent::assignMember($name, $value),

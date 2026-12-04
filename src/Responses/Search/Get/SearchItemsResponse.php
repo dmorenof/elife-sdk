@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Search\Get;
 
-final class SearchItemsResponse extends \Dmorenof\SdkRuntime\OneOf
+final class SearchItemsResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Article\PoASnippet::class, \ElifeSDK\DTOs\Article\VoRSnippet::class, \ElifeSDK\Responses\OneOfSearchItemsResponseVariant3\ItemsVariant3Response::class];
     protected const array BRANCH_SCHEMAS = [

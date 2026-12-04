@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\GetParams;
 
-final class ReviewedPreprints extends \Dmorenof\SdkRuntime\DTO
+final class ReviewedPreprints extends \SDKGenerator\Runtime\DTO
 {
     public const array OPERATION_FIELDS = [
         'path' => [],

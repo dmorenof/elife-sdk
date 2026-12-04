@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Metrics\ByType\ById\ByMetric\Get;
 
-final class ByMetricPeriodsResponse extends \Dmorenof\SdkRuntime\DTO
+final class ByMetricPeriodsResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'period',

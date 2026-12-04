@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Footnote
  */
-final class Footnote extends \Dmorenof\SdkRuntime\DTO
+final class Footnote extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'text',

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Metrics\ByType\ById\ByMetric\Get\PeriodsItem;
 
-final class PeriodsItemPeriodResponse extends \Dmorenof\SdkRuntime\OneOf
+final class PeriodsItemPeriodResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = ['string', 'string'];
     protected const array BRANCH_SCHEMAS = [

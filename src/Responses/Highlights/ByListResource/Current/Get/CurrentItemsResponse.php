@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Highlights\ByListResource\Current\Get;
 
-final class CurrentItemsResponse extends \Dmorenof\SdkRuntime\DTO
+final class CurrentItemsResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'item',

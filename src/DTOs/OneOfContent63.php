@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-final class OneOfContent63 extends \Dmorenof\SdkRuntime\OneOf
+final class OneOfContent63 extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Button::class, \ElifeSDK\DTOs\Code::class, \ElifeSDK\DTOs\Excerpt35::class, \ElifeSDK\DTOs\Figshare::class, \ElifeSDK\DTOs\Figure35::class, \ElifeSDK\DTOs\Image33::class, \ElifeSDK\DTOs\GoogleMap::class, \ElifeSDK\DTOs\List36::class, \ElifeSDK\DTOs\MathML::class, \ElifeSDK\DTOs\OneOfSummary::class, \ElifeSDK\DTOs\Profile29::class, \ElifeSDK\DTOs\Question33::class, \ElifeSDK\DTOs\Quote33::class, \ElifeSDK\DTOs\Table33::class, \ElifeSDK\DTOs\Tweet::class, \ElifeSDK\DTOs\Video33::class, \ElifeSDK\DTOs\YouTubeVideo33::class];
     protected const array BRANCH_SCHEMAS = [

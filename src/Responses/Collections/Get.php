@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\Collections;
 /**
  * Collection list
  */
-final class Get extends \Dmorenof\SdkRuntime\DTO
+final class Get extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'items',
@@ -39,7 +39,7 @@ final class Get extends \Dmorenof\SdkRuntime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \ElifeSDK\Collections\Collections\Get\CollectionsItemsCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\Collection\Snippet::class)) : parent::assignMember($name, $value),
+            'items' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->items = new \ElifeSDK\Collections\Collections\Get\CollectionsItemsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Collection\Snippet::class)) : parent::assignMember($name, $value),
             'total' => is_int($value) ? $this->total = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

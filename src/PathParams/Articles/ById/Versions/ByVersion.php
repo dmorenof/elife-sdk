@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\PathParams\Articles\ById\Versions;
 
-final class ByVersion extends \Dmorenof\SdkRuntime\DTO
+final class ByVersion extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\PromotionalCollectionSnippet;
 
-final class ImageDTO extends \Dmorenof\SdkRuntime\DTO
+final class ImageDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'thumbnail',

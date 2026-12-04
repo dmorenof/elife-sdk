@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * MathML
  */
-final class MathML extends \Dmorenof\SdkRuntime\DTO
+final class MathML extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'mathml',

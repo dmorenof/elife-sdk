@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Funding
  */
-final class Funding extends \Dmorenof\SdkRuntime\DTO
+final class Funding extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'statement',

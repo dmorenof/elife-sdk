@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Tweet
  */
-final class Tweet extends \Dmorenof\SdkRuntime\DTO
+final class Tweet extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'accountId',

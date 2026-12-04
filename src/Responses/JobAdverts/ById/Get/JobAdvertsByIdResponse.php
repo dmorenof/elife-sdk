@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\JobAdverts\ById\Get;
 /**
  * Job advert
  */
-final class JobAdvertsByIdResponse extends \Dmorenof\SdkRuntime\DTO
+final class JobAdvertsByIdResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'closingDate',

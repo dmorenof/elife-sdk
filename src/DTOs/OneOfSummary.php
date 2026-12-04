@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-final class OneOfSummary extends \Dmorenof\SdkRuntime\OneOf
+final class OneOfSummary extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Paragraph::class, \ElifeSDK\DTOs\List35::class];
     protected const array BRANCH_SCHEMAS = [

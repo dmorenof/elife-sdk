@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\AllOfContent15Variant3DTOVariant2;
 
-final class AllOfContent15Variant3DTOVariant2ImageDTO extends \Dmorenof\SdkRuntime\DTO
+final class AllOfContent15Variant3DTOVariant2ImageDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'thumbnail',

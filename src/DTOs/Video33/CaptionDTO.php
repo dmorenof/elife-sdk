@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Video33;
 
-final class CaptionDTO extends \Dmorenof\SdkRuntime\OneOf
+final class CaptionDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\MathML::class, \ElifeSDK\DTOs\OneOfSummary::class, \ElifeSDK\DTOs\DTO10Variant3DTO::class];
     protected const array BRANCH_SCHEMAS = [
