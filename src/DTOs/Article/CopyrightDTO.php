@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Article;
 
-final class CopyrightDTO extends \Dmorenof\SdkRuntime\OneOf
+final class CopyrightDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\CopyrightDTOVariant1DTO::class, \ElifeSDK\DTOs\CopyrightDTOVariant2DTO::class];
     protected const array BRANCH_SCHEMAS = [

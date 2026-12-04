@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Annotations\Get\ItemsItem;
 
-final class ItemsItemContentResponse extends \Dmorenof\SdkRuntime\OneOf
+final class ItemsItemContentResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Code::class, \ElifeSDK\DTOs\ListDTO::class, \ElifeSDK\DTOs\MathML::class, \ElifeSDK\DTOs\Paragraph::class, \ElifeSDK\DTOs\Quote::class, \ElifeSDK\DTOs\YouTubeVideo::class];
     protected const array BRANCH_SCHEMAS = [

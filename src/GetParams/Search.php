@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\GetParams;
 
-final class Search extends \Dmorenof\SdkRuntime\DTO
+final class Search extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'for_',

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\GetParams;
 
-final class Covers extends \Dmorenof\SdkRuntime\DTO
+final class Covers extends \SDKGenerator\Runtime\DTO
 {
     public const array OPERATION_FIELDS = [
         'path' => [],

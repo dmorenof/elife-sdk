@@ -12,7 +12,7 @@ namespace ElifeSDK\DTOs;
  * If not present, 50 can be used for both `x` and `y`.
  *
  */
-final class FocalPoint extends \Dmorenof\SdkRuntime\DTO
+final class FocalPoint extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'x',

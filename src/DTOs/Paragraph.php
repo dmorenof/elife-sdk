@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Paragraph
  */
-final class Paragraph extends \Dmorenof\SdkRuntime\DTO
+final class Paragraph extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'text',

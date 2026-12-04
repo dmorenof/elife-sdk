@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Articles\ById\Get\AllOfArticleVorResponse;
 
-final class AllOfArticleVorResponseAuthorResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfArticleVorResponseAuthorResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

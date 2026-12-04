@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-final class Content15Variant3DTO extends \Dmorenof\SdkRuntime\OneOf
+final class Content15Variant3DTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Variant3DTOVariant1DTO::class, \ElifeSDK\DTOs\Variant3DTOVariant2DTO::class, \ElifeSDK\DTOs\Variant3DTOVariant3DTO::class, \ElifeSDK\DTOs\Variant3DTOVariant4DTO::class];
     protected const array BRANCH_SCHEMAS = [

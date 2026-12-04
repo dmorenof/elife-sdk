@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-final class AssetsDTOVariant3DTO extends \Dmorenof\SdkRuntime\DTO
+final class AssetsDTOVariant3DTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'height',

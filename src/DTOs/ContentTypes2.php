@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Content types
  */
-final class ContentTypes2 extends \Dmorenof\SdkRuntime\DTO
+final class ContentTypes2 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'blogArticle',

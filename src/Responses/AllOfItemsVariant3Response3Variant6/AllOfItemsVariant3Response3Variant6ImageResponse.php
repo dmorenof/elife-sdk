@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\AllOfItemsVariant3Response3Variant6;
 
-final class AllOfItemsVariant3Response3Variant6ImageResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfItemsVariant3Response3Variant6ImageResponse extends \SDKGenerator\Runtime\DTO
 {
     protected const array MODEL_VALIDATION = [
         'jsonSchema' => '{"anyOf":[{"required":["thumbnail"]},{"required":["social"]}]}',

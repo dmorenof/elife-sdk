@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Has\ElifeAssessment23;
 
-final class ElifeAssessmentDTO extends \Dmorenof\SdkRuntime\DTO
+final class ElifeAssessmentDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

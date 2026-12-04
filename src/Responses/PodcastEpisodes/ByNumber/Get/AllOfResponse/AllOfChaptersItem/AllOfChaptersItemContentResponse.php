@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\PodcastEpisodes\ByNumber\Get\AllOfResponse\AllOfChaptersItem;
 
-final class AllOfChaptersItemContentResponse extends \Dmorenof\SdkRuntime\OneOf
+final class AllOfChaptersItemContentResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Article\PoASnippet10::class, \ElifeSDK\DTOs\Article\VoRSnippet10::class, \ElifeSDK\Responses\ContentVariant3Response::class];
     protected const array BRANCH_SCHEMAS = [

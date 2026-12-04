@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-final class Variant3DTOVariant4DTO extends \Dmorenof\SdkRuntime\DTO
+final class Variant3DTOVariant4DTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

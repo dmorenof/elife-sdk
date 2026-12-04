@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Excerpt35;
 
-final class ContentDTO extends \Dmorenof\SdkRuntime\OneOf
+final class ContentDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Code::class, \ElifeSDK\DTOs\List36::class, \ElifeSDK\DTOs\MathML::class, \ElifeSDK\DTOs\OneOfSummary::class, \ElifeSDK\DTOs\Table33::class];
     protected const array BRANCH_SCHEMAS = [

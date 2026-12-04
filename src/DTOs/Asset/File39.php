@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Asset;
 /**
  * Asset file
  */
-final class File39 extends \Dmorenof\SdkRuntime\DTO
+final class File39 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'filename',

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-final class RecipientsDTOVariant1DTO extends \Dmorenof\SdkRuntime\DTO
+final class RecipientsDTOVariant1DTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'name',

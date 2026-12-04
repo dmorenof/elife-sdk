@@ -35,7 +35,7 @@ final class Subject extends \ElifeSDK\DTOs\SubjectSnippet44
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'aimsAndScope' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->aimsAndScope = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'aimsAndScope' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->aimsAndScope = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

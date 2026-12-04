@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\Interviews\ById\Get;
 /**
  * Interview
  */
-final class InterviewsByIdResponse extends \Dmorenof\SdkRuntime\DTO
+final class InterviewsByIdResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

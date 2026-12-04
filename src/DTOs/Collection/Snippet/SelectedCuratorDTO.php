@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Collection\Snippet;
 
-final class SelectedCuratorDTO extends \Dmorenof\SdkRuntime\DTO
+final class SelectedCuratorDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

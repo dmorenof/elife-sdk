@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\GetParams;
 
-final class Digests extends \Dmorenof\SdkRuntime\DTO
+final class Digests extends \SDKGenerator\Runtime\DTO
 {
     public const array OPERATION_FIELDS = [
         'path' => [],

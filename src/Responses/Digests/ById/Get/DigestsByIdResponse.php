@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\Digests\ById\Get;
 /**
  * Digest
  */
-final class DigestsByIdResponse extends \Dmorenof\SdkRuntime\DTO
+final class DigestsByIdResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',
@@ -92,7 +92,7 @@ final class DigestsByIdResponse extends \Dmorenof\SdkRuntime\DTO
             'impactStatement' => is_string($value) ? $this->impactStatement = $value : parent::assignMember($name, $value),
             'published' => is_string($value) ? $this->published = $value : parent::assignMember($name, $value),
             'stage' => is_string($value) ? $this->stage = \ElifeSDK\Enums\Digests\ById\Get\AllOfResponse\AllOfResponseStageEnum::from($value) : parent::assignMember($name, $value),
-            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
+            'subjects' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->subjects = new \ElifeSDK\Collections\Article\Snippet\SubjectsCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\SubjectSnippet::class)) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),
             'updated' => is_string($value) ? $this->updated = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),

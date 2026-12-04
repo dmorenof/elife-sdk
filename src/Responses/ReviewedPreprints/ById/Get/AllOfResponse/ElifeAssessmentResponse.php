@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\ReviewedPreprints\ById\Get\AllOfResponse;
 
-final class ElifeAssessmentResponse extends \Dmorenof\SdkRuntime\DTO
+final class ElifeAssessmentResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

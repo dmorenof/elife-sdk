@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Profile
  */
-final class Profile extends \Dmorenof\SdkRuntime\DTO
+final class Profile extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',
@@ -33,7 +33,7 @@ final class Profile extends \Dmorenof\SdkRuntime\DTO
     protected function assignMember(string $name, mixed $value): void
     {
         match ($name) {
-            'content' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->content = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
+            'content' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->content = new \ElifeSDK\Collections\ContentDTOVariant1\ContentDTOVariant1ContentCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Paragraph::class)) : parent::assignMember($name, $value),
             'type' => is_string($value) ? $this->type = \ElifeSDK\Enums\Profile\TypeEnum::from($value) : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\PodcastEpisode;
 /**
  * Podcast episode snippet
  */
-final class Snippet extends \Dmorenof\SdkRuntime\DTO
+final class Snippet extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'image',

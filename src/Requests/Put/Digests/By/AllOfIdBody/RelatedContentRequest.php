@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Requests\Put\Digests\By\AllOfIdBody;
 
-final class RelatedContentRequest extends \Dmorenof\SdkRuntime\OneOf
+final class RelatedContentRequest extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Article\PoASnippet10::class, \ElifeSDK\DTOs\Article\VoRSnippet10::class];
     protected const array BRANCH_SCHEMAS = [

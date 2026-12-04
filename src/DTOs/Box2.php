@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Box
  */
-final class Box2 extends \Dmorenof\SdkRuntime\DTO
+final class Box2 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

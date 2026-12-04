@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\PodcastEpisode\Snippet;
 
-final class SourcesDTO extends \Dmorenof\SdkRuntime\DTO
+final class SourcesDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'mediaType',

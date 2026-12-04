@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\Profiles\ById\Get;
 /**
  * Profile
  */
-final class ProfilesByIdResponse extends \Dmorenof\SdkRuntime\DTO
+final class ProfilesByIdResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

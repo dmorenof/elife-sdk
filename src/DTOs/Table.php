@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Table
  */
-final class Table extends \Dmorenof\SdkRuntime\DTO
+final class Table extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'tables',
@@ -45,7 +45,7 @@ final class Table extends \Dmorenof\SdkRuntime\DTO
     {
         match ($name) {
             'attribution' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->attribution = new \ElifeSDK\Collections\StringCollection($value) : parent::assignMember($name, $value),
-            'footnotes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->footnotes = new \ElifeSDK\Collections\AllOfAssetsDTOVariant2\AllOfAssetsDTOVariant2FootnotesCollection(\Dmorenof\SdkRuntime\Hydrator::models($value, \ElifeSDK\DTOs\Footnote::class)) : parent::assignMember($name, $value),
+            'footnotes' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => $item instanceof \stdClass) ? $this->footnotes = new \ElifeSDK\Collections\AllOfAssetsDTOVariant2\AllOfAssetsDTOVariant2FootnotesCollection(\SDKGenerator\Runtime\Hydrator::models($value, \ElifeSDK\DTOs\Footnote::class)) : parent::assignMember($name, $value),
             'id' => is_string($value) ? $this->id = $value : parent::assignMember($name, $value),
             'tables' => is_array($value) && array_is_list($value) && array_all($value, static fn (mixed $item): bool => is_string($item)) ? $this->tables = new \ElifeSDK\Collections\CaptionDTOVariant3\CaptionDTOVariant3TablesCollection($value) : parent::assignMember($name, $value),
             'title' => is_string($value) ? $this->title = $value : parent::assignMember($name, $value),

@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * File
  */
-final class File extends \Dmorenof\SdkRuntime\DTO
+final class File extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'filename',

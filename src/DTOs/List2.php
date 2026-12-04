@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * List
  */
-final class List2 extends \Dmorenof\SdkRuntime\DTO
+final class List2 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'items',

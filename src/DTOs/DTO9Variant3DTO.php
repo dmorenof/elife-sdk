@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs;
 
-final class DTO9Variant3DTO extends \Dmorenof\SdkRuntime\DTO
+final class DTO9Variant3DTO extends \SDKGenerator\Runtime\DTO
 {
     public string $id;
     public \ElifeSDK\Collections\CaptionDTOVariant3\CaptionDTOVariant3TablesCollection $tables;

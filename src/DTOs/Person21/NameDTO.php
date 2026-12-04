@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Person21;
 
-final class NameDTO extends \Dmorenof\SdkRuntime\DTO
+final class NameDTO extends \SDKGenerator\Runtime\DTO
 {
     /**
      * The given names of the person.

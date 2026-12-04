@@ -7,7 +7,7 @@ namespace ElifeSDK\Responses\PodcastEpisodes\ByNumber\Get;
 /**
  * Podcast episode
  */
-final class PodcastEpisodesByNumberResponse extends \Dmorenof\SdkRuntime\DTO
+final class PodcastEpisodesByNumberResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'chapters',

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Articles\ById\Versions\ByVersion\Get\AllOfArticleVorResponse;
 
-final class AllOfArticleVorResponseReferencesResponse extends \Dmorenof\SdkRuntime\OneOf
+final class AllOfArticleVorResponseReferencesResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\Responses\AllOfAllOfArticleVorResponseReferencesResponse2Variant1\Response2Variant1Response::class, \ElifeSDK\Responses\AllOfAllOfArticleVorResponseReferencesResponse2Variant2\Response2Variant2Response::class, \ElifeSDK\Responses\Response2Variant3Response::class, \ElifeSDK\Responses\Response2Variant4Response::class, \stdClass::class, \ElifeSDK\Responses\Response2Variant6Response::class, \ElifeSDK\Responses\Response2Variant7Response::class, \ElifeSDK\Responses\Response2Variant8Response::class, \ElifeSDK\Responses\Response2Variant9Response::class, \ElifeSDK\Responses\Response2Variant10Response::class, \ElifeSDK\Responses\Response2Variant11Response::class, \ElifeSDK\Responses\Response2Variant12Response::class, \ElifeSDK\Responses\Response2Variant13Response::class, \ElifeSDK\Responses\Response2Variant14Response::class];
     protected const array BRANCH_SCHEMAS = [

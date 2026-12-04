@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\PathParams\Metrics\ByType\ById;
 
-final class Citations extends \Dmorenof\SdkRuntime\DTO
+final class Citations extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

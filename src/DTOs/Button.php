@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Button
  */
-final class Button extends \Dmorenof\SdkRuntime\DTO
+final class Button extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'text',

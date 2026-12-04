@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Subject snippet
  */
-class SubjectSnippet extends \Dmorenof\SdkRuntime\DTO
+class SubjectSnippet extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

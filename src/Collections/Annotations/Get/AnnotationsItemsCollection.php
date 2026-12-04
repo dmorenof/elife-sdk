@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections\Annotations\Get;
 
-/** @extends \Dmorenof\SdkRuntime\TypedArray<\ElifeSDK\Responses\Annotations\Get\AnnotationsItemsResponse> */
-final class AnnotationsItemsCollection extends \Dmorenof\SdkRuntime\TypedArray
+/** @extends \SDKGenerator\Runtime\TypedArray<\ElifeSDK\Responses\Annotations\Get\AnnotationsItemsResponse> */
+final class AnnotationsItemsCollection extends \SDKGenerator\Runtime\TypedArray
 {
     protected string $expected_type = \ElifeSDK\Responses\Annotations\Get\AnnotationsItemsResponse::class;
     protected const array COLLECTION_VALIDATION = [

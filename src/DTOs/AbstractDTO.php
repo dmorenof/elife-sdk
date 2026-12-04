@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Abstract
  */
-final class AbstractDTO extends \Dmorenof\SdkRuntime\DTO
+final class AbstractDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

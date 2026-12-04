@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses;
 
-final class Variant3Variant6Response extends \Dmorenof\SdkRuntime\DTO
+final class Variant3Variant6Response extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'image',

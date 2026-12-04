@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Address
  */
-final class Address extends \Dmorenof\SdkRuntime\DTO
+final class Address extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'components',

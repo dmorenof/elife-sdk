@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\GetParams;
 
-final class AnnualReports extends \Dmorenof\SdkRuntime\DTO
+final class AnnualReports extends \SDKGenerator\Runtime\DTO
 {
     public const array OPERATION_FIELDS = [
         'path' => [],

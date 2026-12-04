@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\PodcastEpisodes\ByNumber\Get\AllOfResponse;
 
-final class AllOfResponseChaptersResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfResponseChaptersResponse extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'number',

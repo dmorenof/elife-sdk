@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Question
  */
-final class Question33 extends \Dmorenof\SdkRuntime\DTO
+final class Question33 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'answer',

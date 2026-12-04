@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\AllOfItemsVariant3Response2Variant8;
 
-final class Response2Variant8Response extends \Dmorenof\SdkRuntime\DTO
+final class Response2Variant8Response extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'ends',

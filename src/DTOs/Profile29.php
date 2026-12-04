@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Profile
  */
-final class Profile29 extends \Dmorenof\SdkRuntime\DTO
+final class Profile29 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

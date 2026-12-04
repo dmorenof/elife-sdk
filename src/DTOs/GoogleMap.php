@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Google map
  */
-final class GoogleMap extends \Dmorenof\SdkRuntime\DTO
+final class GoogleMap extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

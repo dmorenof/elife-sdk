@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\AllOfAssetsDTO2Variant1;
 
-final class DTO2Variant1DTO extends \Dmorenof\SdkRuntime\DTO
+final class DTO2Variant1DTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'image',

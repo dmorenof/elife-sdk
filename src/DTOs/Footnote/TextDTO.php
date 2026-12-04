@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\Footnote;
 
-final class TextDTO extends \Dmorenof\SdkRuntime\OneOf
+final class TextDTO extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Paragraph::class, \ElifeSDK\DTOs\MathML::class];
     protected const array BRANCH_SCHEMAS = [

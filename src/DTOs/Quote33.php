@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Quote
  */
-final class Quote33 extends \Dmorenof\SdkRuntime\DTO
+final class Quote33 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'text',

@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Address components
  */
-final class AddressComponents extends \Dmorenof\SdkRuntime\DTO
+final class AddressComponents extends \SDKGenerator\Runtime\DTO
 {
     protected const array MODEL_VALIDATION = [
         'minProperties' => 1,

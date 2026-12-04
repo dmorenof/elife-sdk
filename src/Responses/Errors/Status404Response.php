@@ -9,7 +9,7 @@ namespace ElifeSDK\Responses\Errors;
  *
  * [Problem Details for HTTP APIs](https://tools.ietf.org/html/rfc7807)
  */
-final class Status404Response extends \Dmorenof\SdkRuntime\DTO
+final class Status404Response extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'title',

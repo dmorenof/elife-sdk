@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\LabsPost;
 /**
  * Labs post snippet
  */
-final class Snippet7 extends \Dmorenof\SdkRuntime\DTO
+final class Snippet7 extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

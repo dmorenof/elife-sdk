@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\PathParams\Metrics\ByType\ById;
 
-final class ByMetric extends \Dmorenof\SdkRuntime\DTO
+final class ByMetric extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'id',

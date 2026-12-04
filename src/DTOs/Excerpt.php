@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Excerpt
  */
-final class Excerpt extends \Dmorenof\SdkRuntime\DTO
+final class Excerpt extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'content',

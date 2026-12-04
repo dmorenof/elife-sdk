@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections\Excerpt2;
 
-/** @extends \Dmorenof\SdkRuntime\TypedArray<\ElifeSDK\DTOs\Excerpt2\ContentDTO> */
-final class ContentCollection extends \Dmorenof\SdkRuntime\TypedArray
+/** @extends \SDKGenerator\Runtime\TypedArray<\ElifeSDK\DTOs\Excerpt2\ContentDTO> */
+final class ContentCollection extends \SDKGenerator\Runtime\TypedArray
 {
     protected string $expected_type = \ElifeSDK\DTOs\Excerpt2\ContentDTO::class;
 }

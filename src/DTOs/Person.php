@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Person
  */
-class Person extends \Dmorenof\SdkRuntime\DTO
+class Person extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'name',

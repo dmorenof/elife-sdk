@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Articles\ById\Versions\Get;
 
-final class VersionsVersionsResponse extends \Dmorenof\SdkRuntime\OneOf
+final class VersionsVersionsResponse extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\DTOs\Article\PrePrintVersionSnippet::class, \ElifeSDK\DTOs\Article\PoASnippet7::class, \ElifeSDK\DTOs\Article\VoRSnippet7::class];
     protected const array BRANCH_SCHEMAS = [

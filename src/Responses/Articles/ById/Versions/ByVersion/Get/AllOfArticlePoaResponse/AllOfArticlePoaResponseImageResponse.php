@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses\Articles\ById\Versions\ByVersion\Get\AllOfArticlePoaResponse;
 
-final class AllOfArticlePoaResponseImageResponse extends \Dmorenof\SdkRuntime\DTO
+final class AllOfArticlePoaResponseImageResponse extends \SDKGenerator\Runtime\DTO
 {
     protected const array MODEL_VALIDATION = [
         'jsonSchema' => '{"anyOf":[{"required":["thumbnail"]},{"required":["social"]}]}',

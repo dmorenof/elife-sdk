@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Job advert snippet
  */
-final class JobAdvertSnippet extends \Dmorenof\SdkRuntime\DTO
+final class JobAdvertSnippet extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'closingDate',

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Collections\PressPackages\ById\Get\AllOfResponse\AllOfMediaContactsItem;
 
-/** @extends \Dmorenof\SdkRuntime\TypedArray<string> */
-final class PhoneNumbersCollection extends \Dmorenof\SdkRuntime\TypedArray
+/** @extends \SDKGenerator\Runtime\TypedArray<string> */
+final class PhoneNumbersCollection extends \SDKGenerator\Runtime\TypedArray
 {
     protected string $expected_type = 'string';
     protected const array ITEM_VALIDATION = [

@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs;
 /**
  * Annotated document
  */
-final class AnnotatedDocument extends \Dmorenof\SdkRuntime\DTO
+final class AnnotatedDocument extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'title',

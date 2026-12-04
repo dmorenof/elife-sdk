@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\Responses;
 
-final class ItemsVariant3Response extends \Dmorenof\SdkRuntime\OneOf
+final class ItemsVariant3Response extends \SDKGenerator\Runtime\OneOf
 {
     protected const array TYPES = [\ElifeSDK\Responses\Variant3Variant1Response::class, \ElifeSDK\Responses\Variant3Variant2Response::class, \ElifeSDK\Responses\Variant3Variant3Response::class, \ElifeSDK\Responses\Variant3Variant4Response::class, \ElifeSDK\Responses\Variant3Variant5Response::class, \ElifeSDK\Responses\Variant3Variant6Response::class];
     protected const array BRANCH_SCHEMAS = [

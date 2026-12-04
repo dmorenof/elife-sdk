@@ -7,7 +7,7 @@ namespace ElifeSDK\DTOs\Article;
 /**
  * Article pre-print version snippet
  */
-final class PrePrintVersionSnippet extends \Dmorenof\SdkRuntime\DTO
+final class PrePrintVersionSnippet extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'date',

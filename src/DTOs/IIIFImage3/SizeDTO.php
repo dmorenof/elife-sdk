@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace ElifeSDK\DTOs\IIIFImage3;
 
-final class SizeDTO extends \Dmorenof\SdkRuntime\DTO
+final class SizeDTO extends \SDKGenerator\Runtime\DTO
 {
     public const array REQUIRED_FIELDS = [
         'height',
